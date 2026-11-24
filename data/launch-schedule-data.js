@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-11-24T10:50:06.000Z",
+  "fetchedAt": "2026-11-24T12:58:43.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -136,11 +136,6 @@ window.LAUNCH_SCHEDULE = {
                 "url": "https://www.cmse.gov.cn/xwzx/202611/t20261106_57849.html",
                 "source": "中国载人航天工程办公室",
                 "date": "2026-11-07"
-              },
-              {
-                "title": "神舟二十四号船箭组合体转运至发射区",
-                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4760045/content.html",
-                "source": "中国航天科技集团"
               }
             ],
             "blocks": [
