@@ -1,11 +1,18 @@
 # 航天发射预告 · 数据更新器
 
-每天自动抓一次中国航天发射计划，生成 `launch-schedule-data.js`，并通过 SSH 推送到
+每 2 小时抓一次中国航天发射计划，生成 `launch-schedule-data.js`，通过 SSH 推送到
 `120.55.164.115:/var/www/chopinfisher/world/`。网站的 `launch-schedule.html` 读这个文件。
+
+## 一次运行做四件事
+
+1. 抓维基百科「中国运载火箭发射列表」，解析当年 + 次年的未来发射任务
+2. 抓中国载人航天工程办公室的综合新闻，按任务名匹配成「相关报道」
+3. 合并 `launch-notes.json` 里人工维护的背景资料（乘组、简介、时间轴）
+4. 生成数据文件，并维护一份 7 天存档
 
 ## 为什么必须跑在境外
 
-用户常驻上海。`zh.wikipedia.org` 在上海连不上，所以抓取这一步**不能**跑在用户机器或这台 ECS 上。
+用户常驻上海。`zh.wikipedia.org` 在上海连不上，所以抓取这一步**不能**跑在用户机器或 ECS 上。
 GitHub Actions 的 runner 在境外，正好承担这一步。推送方向是「境外 → 境内」，
 ECS 不需要任何出境能力。
 
@@ -14,95 +21,61 @@ ECS 不需要任何出境能力。
 ## 仓库内容
 
 ```
-update-launch-schedule.py                 抓取 + 解析 + 生成
-.github/workflows/update-launch-schedule.yml   每天 22:10 UTC 跑一次
+update-launch-schedule.py                       抓取 + 解析 + 生成
+launch-notes.json                               人工维护的背景资料，自动更新不会覆盖
+.github/workflows/update-launch-schedule.yml    每 2 小时运行一次
+data/launch-archive.json                        自动生成的 7 天存档，不要手改
+data/launch-schedule-data.js                    每次生成的留档
 ```
 
-`data/` 目录由 workflow 自动创建，存每次生成结果的留档，也用来避免仓库 60 天无提交被停用定时任务。
+## 7 天保留是怎么实现的
 
-## 一次性配置
+维基百科会把**已发射**的任务从未来表里移走。如果只依赖维基，发射当天这条任务就会消失。
 
-### 1. 建私有仓库并推送
+所以脚本自己存档：每次运行把当前所有条目写进 `data/launch-archive.json`，
+下次运行先读存档、再合并新数据。这样任务离开维基之后，仍能继续保留 7 天，
+期间的官方报道也会持续追加。
 
-在 GitHub 新建**私有**仓库 `launch-updater`（不要和网站源码仓库混在一起），然后：
+**注意：`data/launch-archive.json` 不要删除。** 删了之后，正在保留期内的已发射任务会一次性丢失。
 
-```bash
-cd /Users/chopinfisher/Documents/deepseek-harness/default-workspace/launch-updater
-git init -b main
-git add .
-git commit -m "init: 航天发射预告数据更新"
-git remote add origin git@github.com:<GitHub 用户名>/launch-updater.git
-git push -u origin main
+## 给新任务补背景
+
+新任务出现时，在 `launch-notes.json` 的 `entries` 里加一条即可：
+
+```json
+{
+  "match": ["神舟二十五", "神二十五"],
+  "summary": "一段 150–200 字的背景，讲清楚这次任务为什么值得看。",
+  "crew": [
+    { "name": "某某", "role": "指令长" }
+  ],
+  "timeline": [
+    { "date": "11-20", "text": "船箭组合体转运至发射区" }
+  ]
+}
 ```
 
-### 2. 生成一对专用密钥
+- `match` 是匹配关键词，任意一个出现在任务名里就算命中
+- `crew` / `timeline` 可以不写
+- 写了就会出现在灯箱里；没写的任务，灯箱只显示自动抓到的火箭、发射场、轨道和报道
 
-```bash
-ssh-keygen -t ed25519 -f /tmp/gh-actions-deploy -N "" -C "github-actions@chopinfisher"
-```
+## 一次性配置（已完成，留档备查）
 
-### 3. 公钥装到服务器
-
-沿用现有的 root 登录方式（部署脚本用的也是 root）：
-
-```bash
-PUB=$(cat /tmp/gh-actions-deploy.pub)
-ssh -i /Users/chopinfisher/Documents/deepseek-harness/default-workspace/.ssh/chopinfisher_server \
-    -o StrictHostKeyChecking=no root@120.55.164.115 \
-    "grep -qF '$PUB' /root/.ssh/authorized_keys 2>/dev/null || echo 'restrict $PUB' >> /root/.ssh/authorized_keys"
-```
-
-### 4. 填两个 GitHub Secrets
-
-仓库 → Settings → Secrets and variables → Actions：
-
-| 名称 | 值 |
-|---|---|
-| `ECS_HOST` | `120.55.164.115` |
-| `ECS_SSH_KEY` | `/tmp/gh-actions-deploy` 的**全部内容**（含 `BEGIN` / `END` 两行） |
-
-填完立刻删掉本地私钥：
-
-```bash
-rm -f /tmp/gh-actions-deploy
-```
-
-### 5. 手动跑一次
-
-仓库 → Actions → 「更新航天发射预告」→ Run workflow。
-
-### 6. 验证
-
-```bash
-curl -s https://chopinfisher.com/world/launch-schedule-data.js | head -22 | tail -2
-```
-
-应能看到 `"fetchedAt": "..."`，且时间是刚刚。
-
-## 失败时会发生什么
-
-- 抓取失败、或解析出的条目少于 3 条：脚本以非零退出，**后续步骤不执行，线上文件保持原样**
-- 语法检查不过：同样中止，不会推坏文件
-- 推到服务器用的是 `mv` 原子替换，不会出现半截文件
-- 推送成功后才会做留档提交
-
-页面在没有新数据时会继续显示上一版，并显示它的更新时间。这是设计好的降级行为，
-不是故障。
+1. 私有仓库 `launch-updater`
+2. 生成 ed25519 密钥，公钥加到 ECS 的 `/root/.ssh/authorized_keys`
+3. GitHub Secrets：`ECS_HOST`、`ECS_SSH_KEY`
 
 ## 维护注意
 
-1. **定时任务会被 GitHub 自动停用**：仓库连续 60 天没有提交时。workflow 每天会自动提交
-   `data/`，正常情况下不会触发；如果真被停用了，Actions 页面点一下 Enable 即可。
-2. **schedule 不是精确时间**：GitHub 高峰期可能延迟几十分钟，天级更新无影响。
-3. **数据源是维基百科**的二手整理，页面已标注来源。个人非商业站点风险很低。
-   如果要更干净，只能自己做航行通告解析，不是现在的范围。
-4. **缓存**：站点 Nginx 给 `.js` 设了 7 天缓存。`launch-schedule.html` 里用
-   `?v=<时间戳>` 读数据文件绕开了它，所以数据能立刻生效；
-   但如果以后改了 `assets/launch-schedule.js` / `.css` 本身，要在 HTML 里加版本参数。
-5. 解析规则依赖维基的 wikitext 表格结构。样式若改动，脚本会解析出 0 条并安全退出，
-   需要重新对照表格调整 `table_rows()` / `parse()`。
-
-## 另外一件事（不在本仓库）
-
-网站那边还需要在 `bookmarks.html` 的 `bm-shelf-wrap` 里加一张入口卡片，
-代码由页面作者提供。在那之前，`/world/launch-schedule.html` 可以直连访问，但站点上没有入口。
+1. **定时任务会被 GitHub 自动停用**：仓库连续 60 天没有提交时。workflow 每次会自动提交
+   `data/`，正常情况下不会触发；如果真被停用了，Actions 页面点一下 Enable。
+2. **schedule 不是精确时间**：GitHub 高峰期可能延迟几十分钟。2 小时一次的频率下无影响。
+3. **新闻源目前只有载人航天工程办公室**。神舟、天舟这类任务覆盖良好；
+   长征二号丁、六号甲等非载人任务暂时没有报道可抓，灯箱里会显示「暂无更多资料」。
+   要补的话，在 `fetch_news()` 旁边加一个源，注意每个站的列表页结构不同，需要单独解析。
+4. **版权**：只抓标题 + 链接 + 来源，不复制正文。背景文字由人工撰写。
+5. **缓存**：站点 Nginx 给 `.js` 设了 7 天缓存。`launch-schedule.html` 里用
+   `?v=<时间戳>` 读数据文件绕开了它；但如果改了 `assets/launch-schedule.js` / `.css` 本身，
+   要把 HTML 里的版本号换成新日期（例如 `?v=20261124`）。
+6. **解析规则依赖维基的 wikitext 表格结构**。若那边改版，脚本会解析出 0 条并安全退出，
+   线上文件保持不变。此时需要对照表格调整 `table_rows()` / `parse()`。

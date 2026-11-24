@@ -2,22 +2,27 @@
 # -*- coding: utf-8 -*-
 """更新 /world/ 的航天发射预告数据。
 
-做三件事：
-  1. 抓维基百科「中国运载火箭发射列表」的当年 + 次年未来发射任务表
-  2. 解析成 launch-schedule-data.js 需要的结构
-  3. 覆盖写入 shanghai-guobao/web/launch-schedule-data.js
+做四件事：
+  1. 抓维基百科「中国运载火箭发射列表」，解析当年 + 次年的未来发射任务
+  2. 抓中国载人航天工程办公室的综合新闻，按任务名匹配成「相关报道」
+  3. 合并人工维护的 launch-notes.json（乘组、背景、时间轴）
+  4. 生成 launch-schedule-data.js，并维护一份 7 天的本地存档
+
+发射后继续保留 7 天，靠存档实现：维基会把已发射的任务从未来表里移走，
+所以必须自己记住它。
 
 用法：
   python3 update-launch-schedule.py              # 写入文件
   python3 update-launch-schedule.py --dry-run    # 只打印，不写文件
 
-抓不到时直接退出，不会把线上数据覆盖成空。
+任何一步失败都不会覆盖已有数据。
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import html as html_mod
 import json
 import os
 import re
@@ -28,13 +33,23 @@ import urllib.request
 
 WIKI_API_MIRROR = "https://zh.wikipedia.org/w/index.php"
 PAGE = "中国运载火箭发射列表"
-# 默认输出到网站仓库里的数据文件；GitHub Actions 里用 LAUNCH_OUT 指到临时目录
-HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_OUT = os.path.join(os.path.dirname(HERE), "shanghai-guobao", "web", "launch-schedule-data.js")
-OUT = os.environ.get("LAUNCH_OUT") or DEFAULT_OUT
+CMSE_LIST = "https://www.cmse.gov.cn/xwzx/zhxw/"
 UA = "chopinfisher-launch-schedule/1.0 (https://chopinfisher.com/; personal site)"
 
-# 载人任务日期的可信度更高：官方通常提前公布日期，只有时刻来自航行通告
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_OUT = os.path.join(
+    os.path.dirname(HERE), "shanghai-guobao", "web", "launch-schedule-data.js"
+)
+DEFAULT_ARCHIVE = os.path.join(HERE, "data", "launch-archive.json")
+DEFAULT_NOTES = os.path.join(HERE, "launch-notes.json")
+
+OUT = os.environ.get("LAUNCH_OUT") or DEFAULT_OUT
+ARCHIVE = os.environ.get("LAUNCH_ARCHIVE") or DEFAULT_ARCHIVE
+NOTES = os.environ.get("LAUNCH_NOTES") or DEFAULT_NOTES
+
+# 发射后保留天数
+KEEP_DAYS = 7
+# 载人任务的日期通常由官方提前公布，可信度高
 CREW_PREFIX = ("神舟", "梦舟")
 
 SOURCES = [
@@ -46,8 +61,10 @@ SOURCES = [
 HEADER = """/* 航天发射预告：数据（由 update-launch-schedule.py 自动生成，不要手改）
    页面：launch-schedule.html
    逻辑：assets/launch-schedule.js
+   背景资料：launch-notes.json（人工维护）
 
    行字段
+     id         任务名，同时作为详情锚点
      ts         ISO 时间（带 +08:00），用于排序和倒计时
      dateText   显示日期，如 "11-25"、"12-10~13"
      timeText   显示时刻，如 "08:18"；未定为空字符串
@@ -58,11 +75,16 @@ HEADER = """/* 航天发射预告：数据（由 update-launch-schedule.py 自�
      basis      时间依据（渲染成标签）
      level      high | mid | low
      tag        可选，任务性质（载人 / 首飞）
+     state      upcoming | done
+     detail     可选，点开灯箱显示：
+                  summary   一段背景
+                  crew[]    {name, role}
+                  timeline[] {date, text}
+                  news[]    {title, url, source, date}
 
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = """
-
 
 CA_CANDIDATES = (
     "/etc/ssl/cert.pem",
@@ -71,28 +93,33 @@ CA_CANDIDATES = (
 )
 
 
-def fetch_wikitext() -> str:
-    """抓维基百科页面源码。
-
-    python.org 的 macOS 版 Python 不带根证书，默认校验会失败，
-    所以把系统 CA 包一起试一遍。
-    """
-    q = urllib.parse.urlencode({"action": "raw", "title": PAGE})
-    url = f"{WIKI_API_MIRROR}?{q}"
+def get_text(url: str, timeout: int = 30) -> str:
+    """抓一个页面。python.org 的 macOS Python 不带根证书，逐个 CA 试。"""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-
     cafiles: list[str | None] = [None]
     cafiles += [ca for ca in CA_CANDIDATES if os.path.exists(ca)]
 
     last: Exception | None = None
     for ca in cafiles:
         try:
-            ctx = ssl.create_default_context(cafile=ca) if ca else ssl.create_default_context()
-            with urllib.request.urlopen(req, timeout=30, context=ctx) as r:
+            ctx = (
+                ssl.create_default_context(cafile=ca)
+                if ca
+                else ssl.create_default_context()
+            )
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001 - 逐个 CA 试，最后统一报错
             last = e
-    raise RuntimeError(f"抓取失败：{last}")
+    raise RuntimeError(f"抓取失败 {url}：{last}")
+
+
+def fetch_wikitext() -> str:
+    q = urllib.parse.urlencode({"action": "raw", "title": PAGE})
+    return get_text(f"{WIKI_API_MIRROR}?{q}")
+
+
+# ---------- 维基表格解析 ----------
 
 
 def strip_markup(s: str) -> str:
@@ -112,10 +139,7 @@ def strip_markup(s: str) -> str:
 
 
 def year_sections(text: str) -> dict[int, str]:
-    """按标题切块，只保留标题是纯年份的章节（如 === 2026 ===）。
-
-    遇到任意级别的下一个标题就收尾，避免把后面的统计表一起吞进来。
-    """
+    """按标题切块，只保留标题是纯年份的章节。"""
     heading = re.compile(r"^={2,6}\s*.*?\s*={2,6}\s*$")
     year_head = re.compile(r"^={2,6}\s*(\d{4})\s*={2,6}\s*$")
 
@@ -169,7 +193,6 @@ def table_rows(section: str):
         if not line.startswith("|"):
             continue
         cell = line[1:].strip()
-        # colspan 行是分组标题，不是数据行
         if "colspan" in cell:
             title = strip_markup(cell.split("|")[-1])
             if "基本确定" in title:
@@ -184,7 +207,9 @@ def table_rows(section: str):
         yield group, cells
 
 
-DATE_RE = re.compile(r"(\d{4})\s*年\s*(?:(\d{1,2})\s*月)?(?:\s*(\d{1,2})\s*(?:-\s*(\d{1,2}))?\s*日)?")
+DATE_RE = re.compile(
+    r"(\d{4})\s*年\s*(?:(\d{1,2})\s*月)?(?:\s*(\d{1,2})\s*(?:-\s*(\d{1,2}))?\s*日)?"
+)
 TIME_RE = re.compile(r"(\d{1,2})\s*时\s*(\d{1,2})\s*(?:-\s*(\d{1,2}))?\s*分")
 
 
@@ -224,6 +249,8 @@ def parse(text: str, years: list[int]) -> list[dict]:
             rocket, mission, when, orbit, site = (strip_markup(c) for c in cells[:5])
             mission = norm_mission(mission)
             orbit = orbit.strip()
+            if mission in ("-", "—"):
+                continue
             if "返回舱" in mission or "返回轨道" in orbit:
                 continue
             m = DATE_RE.search(when)
@@ -242,7 +269,6 @@ def parse(text: str, years: list[int]) -> list[dict]:
             if t and t.group(3):
                 time_text = f"{hh:02d}:{mi:02d}-{int(t.group(3)):02d}"
 
-            # 区间日期只给出月份时，用 1 号占位
             day = dd_i or 1
             if dd_i and dd2:
                 date_text = f"{mm_i:02d}-{dd_i:02d}~{int(dd2):02d}"
@@ -265,6 +291,7 @@ def parse(text: str, years: list[int]) -> list[dict]:
 
             rows.append(
                 {
+                    "id": mission,
                     "ts": iso,
                     "dateText": date_text,
                     "timeText": time_text,
@@ -276,23 +303,173 @@ def parse(text: str, years: list[int]) -> list[dict]:
                     "level": level,
                     "tag": tag,
                     "_near": near,
-                    "_hasDay": dd_i is not None,
                 }
             )
     return rows
 
 
-def build(rows: list[dict]) -> dict:
-    today = dt.date.today()
-    # 已经过去一天以上的不再列出
-    keep = [r for r in rows if dt.date.fromisoformat(r["ts"][:10]) >= today - dt.timedelta(days=1)]
+# ---------- 官方新闻 ----------
 
-    near = sorted([r for r in keep if r["_near"]], key=lambda r: r["ts"])
+NEWS_ITEM_RE = re.compile(
+    r'<li>\s*<a href="([^"]+)"[^>]*>(.*?)</a>\s*<span[^>]*>(\d{4}-\d{2}-\d{2})</span>',
+    re.S,
+)
+
+
+def fetch_news() -> list[dict]:
+    """抓载人航天办公室的综合新闻列表，返回最近的条目。失败返回空列表。"""
+    try:
+        page = get_text(CMSE_LIST)
+    except Exception as e:  # noqa: BLE001 - 新闻抓不到不该影响主流程
+        print(f"新闻抓取失败，跳过：{e}", file=sys.stderr)
+        return []
+
+    items = []
+    for href, title, date in NEWS_ITEM_RE.findall(page):
+        title = html_mod.unescape(re.sub(r"<[^>]+>", "", title)).strip()
+        if not title:
+            continue
+        items.append(
+            {
+                "title": title,
+                "url": urllib.parse.urljoin(CMSE_LIST, href),
+                "source": "中国载人航天工程办公室",
+                "date": date,
+            }
+        )
+    return items
+
+
+def base_name(mission: str) -> str:
+    return re.sub(r"\d{2,}-\d+$", "", mission).strip()
+
+
+def match_news(row: dict, items: list[dict], keywords: list[str]) -> list[dict]:
+    keys = {row["mission"], base_name(row["mission"])}
+    keys.update(k for k in keywords if k)
+    keys.discard("")
+
+    hit = [it for it in items if any(k in it["title"] for k in keys)]
+    hit.sort(key=lambda it: it["date"], reverse=True)
+    return hit[:6]
+
+
+# ---------- 人工资料 ----------
+
+
+def load_notes() -> list[dict]:
+    if not os.path.exists(NOTES):
+        return []
+    try:
+        with open(NOTES, encoding="utf-8") as f:
+            return json.load(f).get("entries", [])
+    except Exception as e:  # noqa: BLE001
+        print(f"notes 读取失败：{e}", file=sys.stderr)
+        return []
+
+
+def match_note(mission: str, entries: list[dict]) -> dict | None:
+    for e in entries:
+        if any(k and k in mission for k in e.get("match", [])):
+            return e
+    return None
+
+
+# ---------- 存档 ----------
+
+
+def load_archive() -> list[dict]:
+    if not os.path.exists(ARCHIVE):
+        return []
+    try:
+        with open(ARCHIVE, encoding="utf-8") as f:
+            return json.load(f).get("rows", [])
+    except Exception as e:  # noqa: BLE001
+        print(f"存档读取失败：{e}", file=sys.stderr)
+        return []
+
+
+# ---------- 组装 ----------
+
+
+def attach(row: dict, notes: list[dict], news: list[dict], allow_news: bool) -> None:
+    detail = dict(row.get("detail") or {})
+
+    note = match_note(row["mission"], notes)
+    if note:
+        if note.get("summary"):
+            detail["summary"] = note["summary"]
+        if note.get("crew"):
+            detail["crew"] = note["crew"]
+        if note.get("timeline"):
+            detail["timeline"] = note["timeline"]
+
+    if allow_news or not detail.get("news"):
+        keywords = note.get("match", []) if note else []
+        items = match_news(row, news, keywords)
+        if items:
+            detail["news"] = items
+
+    if detail:
+        row["detail"] = detail
+
+
+def build(fresh: list[dict], archived: list[dict], notes: list[dict], news: list[dict]):
+    now = dt.datetime.now(dt.timezone.utc)
+    cutoff = (now - dt.timedelta(days=KEEP_DAYS)).date()
+
+    by_mission = {r.get("mission"): r for r in archived}
+
+    rows: list[dict] = []
+    for src in fresh:
+        r = dict(src)
+        old = by_mission.get(r["mission"])
+        if old and old.get("detail"):
+            d = dict(old["detail"])
+            # 这次没抓到新闻时，沿用上次抓到的
+            if (r.get("detail") or {}).get("news"):
+                d.pop("news", None)
+            r["detail"] = {**d, **(r.get("detail") or {})}
+        attach(r, notes, news, allow_news=True)
+        rows.append(r)
+
+    fresh_names = {r["mission"] for r in fresh}
+    for src in archived:
+        if src.get("mission") in fresh_names:
+            continue
+        r = dict(src)
+        attach(r, notes, news, allow_news=False)
+        rows.append(r)
+
+    kept: list[dict] = []
+    for r in rows:
+        try:
+            ts_dt = dt.datetime.fromisoformat(r["ts"])
+        except Exception:  # noqa: BLE001
+            continue
+        if ts_dt.date() < cutoff:
+            continue
+        r["state"] = "done" if ts_dt < now else "upcoming"
+        if r["state"] == "done":
+            r["_near"] = False
+        kept.append(r)
+
+    upcoming = [r for r in kept if r["state"] == "upcoming"]
+    done = [r for r in kept if r["state"] == "done"]
+
+    near = sorted([r for r in upcoming if r.get("_near")], key=lambda r: r["ts"])
     later = sorted(
-        [r for r in keep if not r["_near"] and r["_hasDay"]], key=lambda r: r["ts"]
+        [
+            r
+            for r in upcoming
+            if not r.get("_near") and not r["dateText"].endswith(" 月")
+        ],
+        key=lambda r: r["ts"],
     )
+    done.sort(key=lambda r: r["ts"], reverse=True)
 
-    def clean(rs):
+    def public(rs):
+        """给页面用的行：去掉内部字段。"""
         out = []
         for r in rs:
             d = {k: v for k, v in r.items() if not k.startswith("_") and v is not None}
@@ -306,8 +483,8 @@ def build(rows: list[dict]) -> dict:
                 "key": "near",
                 "title": "近期发射",
                 "sub": "时刻已定 · 北京时间",
-                "note": "时刻由航行通告反推，可能在临射前微调；实际发射以官方公告为准。",
-                "rows": clean(near),
+                "note": "时刻由航行通告反推，可能在临射前微调；实际发射以官方公告为准。点击任意一行查看详情。",
+                "rows": public(near),
             }
         )
     if later:
@@ -317,18 +494,26 @@ def build(rows: list[dict]) -> dict:
                 "title": "稍后任务",
                 "sub": "日期或时刻待确认",
                 "note": "官方只给出日期或日期区间，时刻尚未确定；倒计时按最早可能时间估算。",
-                "rows": clean(later),
+                "rows": public(later),
+            }
+        )
+    if done:
+        sections.append(
+            {
+                "key": "done",
+                "title": "已发射",
+                "sub": f"保留 {KEEP_DAYS} 天",
+                "note": "发射后保留七天，期间会持续补充官方报道。",
+                "rows": public(done),
             }
         )
 
-    return {
-        "fetchedAt": dt.datetime.now(dt.timezone.utc)
-        .replace(microsecond=0)
-        .isoformat()
-        .replace("+00:00", ".000Z"),
-        "sources": SOURCES,
-        "sections": sections,
-    }
+    fetched = now.replace(microsecond=0).isoformat().replace("+00:00", ".000Z")
+
+    data = {"fetchedAt": fetched, "sources": SOURCES, "sections": sections}
+    # 存档保留内部字段，下次才能恢复分组
+    archive_rows = [dict(r) for r in kept]
+    return data, archive_rows, fetched
 
 
 def main() -> int:
@@ -342,12 +527,16 @@ def main() -> int:
         return 1
 
     this_year = dt.date.today().year
-    rows = parse(wiki, [this_year, this_year + 1])
-    if len(rows) < 3:
-        print(f"只解析到 {len(rows)} 条，放弃更新", file=sys.stderr)
+    fresh = parse(wiki, [this_year, this_year + 1])
+    if len(fresh) < 3:
+        print(f"只解析到 {len(fresh)} 条，放弃更新", file=sys.stderr)
         return 1
 
-    data = build(rows)
+    notes = load_notes()
+    news = fetch_news()
+    archived = load_archive()
+
+    data, archive_rows, fetched = build(fresh, archived, notes, news)
     total = sum(len(s["rows"]) for s in data["sections"])
     if total == 0:
         print("解析结果为空，放弃更新", file=sys.stderr)
@@ -357,12 +546,25 @@ def main() -> int:
 
     if args.dry_run:
         sys.stdout.write(out)
-        print(f"\n--- 共 {total} 条 ---", file=sys.stderr)
+        print(
+            f"\n--- {total} 条｜新闻 {len(news)} 条｜存档 {len(archive_rows)} 条 ---",
+            file=sys.stderr,
+        )
         return 0
 
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(out)
-    print(f"已更新 {OUT}：{total} 条", file=sys.stderr)
+
+    os.makedirs(os.path.dirname(ARCHIVE), exist_ok=True)
+    with open(ARCHIVE, "w", encoding="utf-8") as f:
+        json.dump(
+            {"updatedAt": fetched, "rows": archive_rows},
+            f,
+            ensure_ascii=False,
+            indent=2,
+        )
+
+    print(f"已更新 {OUT}：{total} 条（新闻 {len(news)} 条）", file=sys.stderr)
     return 0
 
 

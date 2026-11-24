@@ -1,0 +1,225 @@
+{
+  "updatedAt": "2026-11-24T03:11:30.000Z",
+  "rows": [
+    {
+      "id": "神舟二十四号",
+      "ts": "2026-11-25T08:18:00+08:00",
+      "dateText": "11-25",
+      "timeText": "08:18",
+      "mission": "神舟二十四号",
+      "rocket": "长征二号F",
+      "orbit": "近地轨道",
+      "site": "酒泉",
+      "basis": "官方 + 航警",
+      "level": "high",
+      "tag": "载人",
+      "_near": true,
+      "detail": {
+        "summary": "中国空间站首次迎来外籍航天员。乘组由汤洪波、武毅与巴基斯坦载荷专家穆罕默德·齐尚·阿里组成，汤洪波担任指令长。这是神舟系列第 24 次任务，也是中国载人航天工程第 18 次载人飞行。",
+        "crew": [
+          {
+            "name": "汤洪波",
+            "role": "指令长"
+          },
+          {
+            "name": "武毅",
+            "role": "航天飞行工程师"
+          },
+          {
+            "name": "穆罕默德·齐尚·阿里",
+            "role": "载荷专家 · 巴基斯坦"
+          }
+        ],
+        "timeline": [
+          {
+            "date": "11-07",
+            "text": "任务标识发布，确认巴基斯坦航天员参加"
+          },
+          {
+            "date": "11-17",
+            "text": "船箭组合体垂直转运至发射区"
+          },
+          {
+            "date": "11-24",
+            "text": "乘组公布，与中外媒体见面"
+          },
+          {
+            "date": "11-25",
+            "text": "发射（计划）"
+          }
+        ],
+        "news": [
+          {
+            "title": "执行神舟二十四号载人飞行任务的航天员乘组确定 “天宫”将迎来首位外籍航天员",
+            "url": "https://www.cmse.gov.cn/xwzx/202611/t20261123_57872.html",
+            "source": "中国载人航天工程办公室",
+            "date": "2026-11-24"
+          },
+          {
+            "title": "神舟二十四号船箭组合体转运至发射区 计划近日择机实施发射",
+            "url": "https://www.cmse.gov.cn/xwzx/202611/t20261117_57861.html",
+            "source": "中国载人航天工程办公室",
+            "date": "2026-11-17"
+          },
+          {
+            "title": "神舟二十四号载人飞行任务标识发布",
+            "url": "https://www.cmse.gov.cn/xwzx/202611/t20261106_57849.html",
+            "source": "中国载人航天工程办公室",
+            "date": "2026-11-07"
+          }
+        ]
+      },
+      "state": "upcoming"
+    },
+    {
+      "id": "试验三十号05-06",
+      "ts": "2026-11-26T17:38:00+08:00",
+      "dateText": "11-26",
+      "timeText": "17:38",
+      "mission": "试验三十号05-06",
+      "rocket": "长征二号丁",
+      "orbit": "近地轨道",
+      "site": "西昌",
+      "basis": "航警推算",
+      "level": "mid",
+      "tag": null,
+      "_near": true,
+      "state": "upcoming"
+    },
+    {
+      "id": "遥感五十号04",
+      "ts": "2026-11-27T21:01:00+08:00",
+      "dateText": "11-27",
+      "timeText": "21:01",
+      "mission": "遥感五十号04",
+      "rocket": "长征六号甲",
+      "orbit": "太阳同步轨道",
+      "site": "太原",
+      "basis": "航警推算",
+      "level": "mid",
+      "tag": null,
+      "_near": true,
+      "state": "upcoming"
+    },
+    {
+      "id": "中科卫星12-13",
+      "ts": "2026-11-29T11:54:00+08:00",
+      "dateText": "11-29",
+      "timeText": "11:54",
+      "mission": "中科卫星12-13",
+      "rocket": "长征六号丙",
+      "orbit": "太阳同步轨道",
+      "site": "太原",
+      "basis": "航警推算",
+      "level": "mid",
+      "tag": null,
+      "_near": true,
+      "state": "upcoming"
+    },
+    {
+      "id": "海上首飞 3星",
+      "ts": "2026-12-01T09:40:00+08:00",
+      "dateText": "12-01",
+      "timeText": "09:40",
+      "mission": "海上首飞 3星",
+      "rocket": "力箭一号",
+      "orbit": "太阳同步轨道",
+      "site": "南海 · 江门近海",
+      "basis": "航警推算",
+      "level": "mid",
+      "tag": "首飞",
+      "_near": true,
+      "state": "upcoming"
+    },
+    {
+      "id": "星网低轨31A-I",
+      "ts": "2026-12-10T16:00:00+08:00",
+      "dateText": "12-10~13",
+      "timeText": "16:00",
+      "mission": "星网低轨31A-I",
+      "rocket": "长征十二号",
+      "orbit": "近地轨道",
+      "site": "海南商业航天发射场",
+      "basis": "航警推算",
+      "level": "mid",
+      "tag": null,
+      "_near": true,
+      "state": "upcoming"
+    },
+    {
+      "id": "风云四号M",
+      "ts": "2026-12-06T00:00:00+08:00",
+      "dateText": "12-06",
+      "timeText": "",
+      "mission": "风云四号M",
+      "rocket": "长征三号乙",
+      "orbit": "地球同步转移轨道",
+      "site": "西昌",
+      "basis": "待定",
+      "level": "low",
+      "tag": null,
+      "_near": false,
+      "state": "upcoming"
+    },
+    {
+      "id": "2星",
+      "ts": "2026-12-01T00:00:00+08:00",
+      "dateText": "12 月",
+      "timeText": "",
+      "mission": "2星",
+      "rocket": "力箭一号",
+      "orbit": "近地轨道",
+      "site": "黄海 · 海阳近海",
+      "basis": "待定",
+      "level": "low",
+      "tag": null,
+      "_near": false,
+      "state": "upcoming"
+    },
+    {
+      "id": "迪迩六号(B300-L03) 迪迩十一号(B300-F01)",
+      "ts": "2026-12-01T00:00:00+08:00",
+      "dateText": "12 月",
+      "timeText": "",
+      "mission": "迪迩六号(B300-L03) 迪迩十一号(B300-F01)",
+      "rocket": "快舟十一号",
+      "orbit": "近地轨道",
+      "site": "酒泉",
+      "basis": "待定",
+      "level": "low",
+      "tag": null,
+      "_near": false,
+      "state": "upcoming"
+    },
+    {
+      "id": "梦舟一号",
+      "ts": "2026-12-01T00:00:00+08:00",
+      "dateText": "12 月",
+      "timeText": "",
+      "mission": "梦舟一号",
+      "rocket": "长征十号甲",
+      "orbit": "近地轨道",
+      "site": "文昌",
+      "basis": "待定",
+      "level": "low",
+      "tag": null,
+      "_near": false,
+      "state": "upcoming"
+    },
+    {
+      "id": "首飞",
+      "ts": "2026-12-01T00:00:00+08:00",
+      "dateText": "12 月",
+      "timeText": "",
+      "mission": "首飞",
+      "rocket": "长征十二号海",
+      "orbit": "近地轨道",
+      "site": "黄海 · 海阳近海",
+      "basis": "待定",
+      "level": "low",
+      "tag": "首飞",
+      "_near": false,
+      "state": "upcoming"
+    }
+  ]
+}
