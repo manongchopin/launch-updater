@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-11-24T20:45:11.000Z",
+  "fetchedAt": "2026-11-24T22:49:17.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -107,6 +107,12 @@ window.LAUNCH_SCHEDULE = {
               }
             ],
             "news": [
+              {
+                "title": "神舟二十四号载人飞行任务航天员乘组出征仪式在酒泉卫星发射中心举行",
+                "url": "https://www.cmse.gov.cn/xwzx/202611/t20261125_57886.html",
+                "source": "中国载人航天工程办公室",
+                "date": "2026-11-25"
+              },
               {
                 "title": "神舟二十四号载人飞行任务新闻发布会召开",
                 "url": "https://www.cmse.gov.cn/xwzx/202611/t20261124_57876.html",
