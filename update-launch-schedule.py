@@ -34,6 +34,7 @@ import urllib.request
 WIKI_API_MIRROR = "https://zh.wikipedia.org/w/index.php"
 PAGE = "中国运载火箭发射列表"
 CMSE_LIST = "https://www.cmse.gov.cn/xwzx/zhxw/"
+CASC_LIST = "https://www.spacechina.com/n25/n2014789/index.html"
 UA = "chopinfisher-launch-schedule/1.0 (https://chopinfisher.com/; personal site)"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,6 +57,7 @@ SOURCES = [
     {"label": "中国载人航天工程办公室", "url": "https://www.cmse.gov.cn/"},
     {"label": "交通运输部海事局 · 航行警告", "url": "https://www.msa.gov.cn/"},
     {"label": "国家航天局", "url": "https://www.cnsa.gov.cn/"},
+    {"label": "中国航天科技集团", "url": "https://www.spacechina.com/"},
 ]
 
 HEADER = """/* 航天发射预告：数据（由 update-launch-schedule.py 自动生成，不要手改）
@@ -80,6 +82,7 @@ HEADER = """/* 航天发射预告：数据（由 update-launch-schedule.py 自�
                   summary   一段背景
                   crew[]    {name, role}
                   timeline[] {date, text}
+                  blocks[]  {title, items:[{k,v}]}
                   news[]    {title, url, source, date}
 
    fetchedAt 是生成时间，不是发射时间。 */
@@ -316,12 +319,12 @@ NEWS_ITEM_RE = re.compile(
 )
 
 
-def fetch_news() -> list[dict]:
-    """抓载人航天办公室的综合新闻列表，返回最近的条目。失败返回空列表。"""
+def fetch_news_cmse() -> list[dict]:
+    """载人航天工程办公室的综合新闻，带日期。主要覆盖神舟、天舟。"""
     try:
         page = get_text(CMSE_LIST)
-    except Exception as e:  # noqa: BLE001 - 新闻抓不到不该影响主流程
-        print(f"新闻抓取失败，跳过：{e}", file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print(f"载人航天新闻抓取失败：{e}", file=sys.stderr)
         return []
 
     items = []
@@ -340,6 +343,70 @@ def fetch_news() -> list[dict]:
     return items
 
 
+CASC_ITEM_RE = re.compile(
+    r'<li[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', re.S
+)
+
+# 列表页混着导航、院厂名单、党建新闻，只保留跟发射有关的标题
+LAUNCH_WORDS = ("发射", "升空", "船箭", "火箭", "卫星", "飞船", "择机", "就位")
+
+# 转载标题前面的「新华社：」这类前缀，抽出来当来源，避免误标成集团自己发的
+MEDIA_PREFIX_RE = re.compile(
+    r"^(新华社|科技日报|人民日报|央视新闻|央视|光明日报|中国日报|中新社)[:：]\s*"
+)
+
+
+def fetch_news_casc() -> list[dict]:
+    """航天科技集团要闻。覆盖长二丁、长六甲等所有 CASC 火箭的发射报道。
+
+    这个站点的列表页没有逐条日期，日期字段留空，按页面顺序（新→旧）排列。
+    """
+    try:
+        page = get_text(CASC_LIST)
+    except Exception as e:  # noqa: BLE001
+        print(f"航天科技集团新闻抓取失败：{e}", file=sys.stderr)
+        return []
+
+    items = []
+    for href, title in CASC_ITEM_RE.findall(page):
+        href = href.strip()
+        title = html_mod.unescape(re.sub(r"<[^>]+>", "", title))
+        title = re.sub(r"\s+", " ", title).strip()
+        if len(title) < 6:
+            continue
+        if not href.startswith(("http://", "https://", "/", "../")) and not href.startswith("n"):
+            continue
+        if not any(w in title for w in LAUNCH_WORDS):
+            continue
+        source = "中国航天科技集团"
+        mp = MEDIA_PREFIX_RE.match(title)
+        if mp:
+            source = mp.group(1)
+            title = title[mp.end():].strip()
+        items.append(
+            {
+                "title": title,
+                "url": urllib.parse.urljoin(CASC_LIST, href),
+                "source": source,
+            }
+        )
+    return items
+
+
+def fetch_news() -> list[dict]:
+    """合并多个新闻源，按标题去重。"""
+    pool = fetch_news_cmse() + fetch_news_casc()
+    seen = set()
+    out = []
+    for it in pool:
+        key = (it["title"], it["url"])
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(it)
+    return out
+
+
 def base_name(mission: str) -> str:
     return re.sub(r"\d{2,}-\d+$", "", mission).strip()
 
@@ -350,7 +417,7 @@ def match_news(row: dict, items: list[dict], keywords: list[str]) -> list[dict]:
     keys.discard("")
 
     hit = [it for it in items if any(k in it["title"] for k in keys)]
-    hit.sort(key=lambda it: it["date"], reverse=True)
+    hit.sort(key=lambda it: it.get("date") or "", reverse=True)
     return hit[:6]
 
 
@@ -403,6 +470,8 @@ def attach(row: dict, notes: list[dict], news: list[dict], allow_news: bool) -> 
             detail["crew"] = note["crew"]
         if note.get("timeline"):
             detail["timeline"] = note["timeline"]
+        if note.get("blocks"):
+            detail["blocks"] = note["blocks"]
 
     if allow_news or not detail.get("news"):
         keywords = note.get("match", []) if note else []
