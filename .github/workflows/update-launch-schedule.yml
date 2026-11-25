@@ -58,7 +58,7 @@ jobs:
           REMOTE
 
       - name: 核对线上文件
-        run: ssh ecs 'grep -m1 fetchedAt /var/www/chopinfisher/world/launch-schedule-data.js'
+        run: ssh ecs 'grep -m1 "fetchedAt" /var/www/chopinfisher/world/launch-schedule-data.js'
 
       - name: 留档提交
         # 一是留下改期历史，二是避免仓库 60 天无提交被 GitHub 停用定时任务

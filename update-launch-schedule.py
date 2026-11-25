@@ -459,7 +459,13 @@ def load_archive() -> list[dict]:
 # ---------- 组装 ----------
 
 
-def attach(row: dict, notes: list[dict], news: list[dict], allow_news: bool) -> None:
+def attach(row: dict, notes: list[dict], news: list[dict]) -> None:
+    """挂上人工资料，并把新抓到的报道和已有报道合并。
+
+    已发射任务会从维基的未来表消失，只能靠存档保留；
+    但存档里的报道是旧的，之后新增的报道必须能继续追加上去。
+    所以这里做并集，而不是覆盖。
+    """
     detail = dict(row.get("detail") or {})
 
     note = match_note(row["mission"], notes)
@@ -473,11 +479,14 @@ def attach(row: dict, notes: list[dict], news: list[dict], allow_news: bool) -> 
         if note.get("blocks"):
             detail["blocks"] = note["blocks"]
 
-    if allow_news or not detail.get("news"):
-        keywords = note.get("match", []) if note else []
-        items = match_news(row, news, keywords)
-        if items:
-            detail["news"] = items
+    keywords = note.get("match", []) if note else []
+    pool: dict[tuple, dict] = {}
+    for it in match_news(row, news, keywords) + (detail.get("news") or []):
+        pool[(it.get("title"), it.get("url"))] = it
+    if pool:
+        detail["news"] = sorted(
+            pool.values(), key=lambda it: it.get("date") or "", reverse=True
+        )[:6]
 
     if detail:
         row["detail"] = detail
@@ -494,12 +503,8 @@ def build(fresh: list[dict], archived: list[dict], notes: list[dict], news: list
         r = dict(src)
         old = by_mission.get(r["mission"])
         if old and old.get("detail"):
-            d = dict(old["detail"])
-            # 这次没抓到新闻时，沿用上次抓到的
-            if (r.get("detail") or {}).get("news"):
-                d.pop("news", None)
-            r["detail"] = {**d, **(r.get("detail") or {})}
-        attach(r, notes, news, allow_news=True)
+            r["detail"] = {**old["detail"], **(r.get("detail") or {})}
+        attach(r, notes, news)
         rows.append(r)
 
     fresh_names = {r["mission"] for r in fresh}
@@ -507,7 +512,7 @@ def build(fresh: list[dict], archived: list[dict], notes: list[dict], news: list
         if src.get("mission") in fresh_names:
             continue
         r = dict(src)
-        attach(r, notes, news, allow_news=False)
+        attach(r, notes, news)
         rows.append(r)
 
     kept: list[dict] = []
