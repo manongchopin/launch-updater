@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-11-25T00:53:27.000Z",
+  "fetchedAt": "2026-11-25T02:51:09.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -93,9 +93,9 @@ window.LAUNCH_SCHEDULE = {
         },
         {
           "id": "海上首飞 3星",
-          "ts": "2026-12-01T09:40:00+08:00",
+          "ts": "2026-12-01T09:49:00+08:00",
           "dateText": "12-01",
-          "timeText": "09:40",
+          "timeText": "09:49",
           "mission": "海上首飞 3星",
           "rocket": "力箭一号",
           "orbit": "太阳同步轨道",
