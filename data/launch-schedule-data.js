@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-11-27T14:45:25.000Z",
+  "fetchedAt": "2026-11-27T16:56:57.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -275,10 +275,17 @@ window.LAUNCH_SCHEDULE = {
                   }
                 ]
               }
+            ],
+            "news": [
+              {
+                "title": "长六改火箭成功发射遥感五十号04星",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4766809/content.html",
+                "source": "中国航天科技集团"
+              }
             ]
           },
           "state": "done",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "遥感四十九号01组",
