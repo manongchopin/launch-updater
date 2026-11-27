@@ -234,12 +234,20 @@ def norm_site(s: str) -> str:
     return s
 
 
+def norm_landing_site(s: str) -> str:
+    if "东风" in s:
+        return "东风着陆场"
+    if "四子王旗" in s:
+        return "四子王旗着陆场"
+    return s
+
+
 def norm_mission(s: str) -> str:
     s = re.sub(r"(载人飞船|货运飞船|运载火箭)$", "", s).strip()
     return s or "—"
 
 
-def parse(text: str, years: list[int]) -> list[dict]:
+def parse(text: str, years: list[int], events: list[dict]) -> list[dict]:
     secs = year_sections(text)
     rows: list[dict] = []
     for y in years:
@@ -250,11 +258,11 @@ def parse(text: str, years: list[int]) -> list[dict]:
             if len(cells) < 5:
                 continue
             rocket, mission, when, orbit, site = (strip_markup(c) for c in cells[:5])
-            mission = norm_mission(mission)
             orbit = orbit.strip()
+            is_return = ("返回舱" in mission) or ("返回轨道" in orbit)
+            mission_raw = mission
+            mission = norm_mission(mission_raw)
             if mission in ("-", "—"):
-                continue
-            if "返回舱" in mission or "返回轨道" in orbit:
                 continue
             m = DATE_RE.search(when)
             if not m:
@@ -282,6 +290,21 @@ def parse(text: str, years: list[int]) -> list[dict]:
                 time_text = ""
 
             iso = f"{int(yy):04d}-{mm_i:02d}-{day:02d}T{hh:02d}:{mi:02d}:00+08:00"
+
+            if is_return:
+                label = re.sub(r"(载人飞船|货运飞船)?返回舱$", "", mission_raw).strip()
+                events.append(
+                    {
+                        "ts": iso,
+                        "dateText": date_text,
+                        "timeText": time_text,
+                        "title": (label or mission_raw) + "返回",
+                        "place": norm_landing_site(site),
+                        "basis": "航警推算",
+                        "level": "mid",
+                    }
+                )
+                continue
 
             near = group == "near"
             basis, level = ("航警推算", "mid") if near else ("待定", "low")
@@ -435,6 +458,31 @@ def load_notes() -> list[dict]:
         return []
 
 
+def load_corrections() -> list[dict]:
+    if not os.path.exists(NOTES):
+        return []
+    try:
+        with open(NOTES, encoding="utf-8") as f:
+            return json.load(f).get("corrections", [])
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def apply_corrections(rows: list[dict], corrections: list[dict]) -> None:
+    """人工校正维基里猜错的载荷名。"""
+    for r in rows:
+        for c in corrections:
+            if r.get("mission") != c.get("mission"):
+                continue
+            if c.get("date") and r.get("dateText") != c["date"]:
+                continue
+            if c.get("rename"):
+                r["mission"] = c["rename"]
+                r["id"] = c["rename"]
+            if c.get("keywords"):
+                r["_keywords"] = list(c["keywords"]) + list(r.get("_keywords") or [])
+
+
 def match_note(mission: str, entries: list[dict]) -> dict | None:
     for e in entries:
         if any(k and k in mission for k in e.get("match", [])):
@@ -479,7 +527,7 @@ def attach(row: dict, notes: list[dict], news: list[dict]) -> None:
         if note.get("blocks"):
             detail["blocks"] = note["blocks"]
 
-    keywords = note.get("match", []) if note else []
+    keywords = list(note.get("match", []) if note else []) + list(row.get("_keywords") or [])
     pool: dict[tuple, dict] = {}
     for it in match_news(row, news, keywords) + (detail.get("news") or []):
         pool[(it.get("title"), it.get("url"))] = it
@@ -492,7 +540,7 @@ def attach(row: dict, notes: list[dict], news: list[dict]) -> None:
         row["detail"] = detail
 
 
-def build(fresh: list[dict], archived: list[dict], notes: list[dict], news: list[dict]):
+def build(fresh, archived, notes, news, events, corrections):
     now = dt.datetime.now(dt.timezone.utc)
     cutoff = (now - dt.timedelta(days=KEEP_DAYS)).date()
 
@@ -504,16 +552,18 @@ def build(fresh: list[dict], archived: list[dict], notes: list[dict], news: list
         old = by_mission.get(r["mission"])
         if old and old.get("detail"):
             r["detail"] = {**old["detail"], **(r.get("detail") or {})}
-        attach(r, notes, news)
         rows.append(r)
 
     fresh_names = {r["mission"] for r in fresh}
     for src in archived:
         if src.get("mission") in fresh_names:
             continue
-        r = dict(src)
+        rows.append(dict(src))
+
+    # 先校正载荷名，再做报道匹配，否则校正后的关键词用不上
+    apply_corrections(rows, corrections)
+    for r in rows:
         attach(r, notes, news)
-        rows.append(r)
 
     kept: list[dict] = []
     for r in rows:
@@ -526,6 +576,12 @@ def build(fresh: list[dict], archived: list[dict], notes: list[dict], news: list
         r["state"] = "done" if ts_dt < now else "upcoming"
         if r["state"] == "done":
             r["_near"] = False
+            # 没有任何报道的「已发射」多半是推迟或改名了，不硬说已发射
+            r["confirmed"] = bool((r.get("detail") or {}).get("news"))
+            if not r["confirmed"] and (now - ts_dt) > dt.timedelta(hours=48):
+                continue
+        else:
+            r["confirmed"] = True
         kept.append(r)
 
     upcoming = [r for r in kept if r["state"] == "upcoming"]
@@ -584,7 +640,25 @@ def build(fresh: list[dict], archived: list[dict], notes: list[dict], news: list
 
     fetched = now.replace(microsecond=0).isoformat().replace("+00:00", ".000Z")
 
-    data = {"fetchedAt": fetched, "sources": SOURCES, "sections": sections}
+    # 事件（返回、对接等）只保留还没发生、或刚过去不久的
+    horizon = now - dt.timedelta(hours=6)
+    future_events = []
+    for e in events:
+        try:
+            e_dt = dt.datetime.fromisoformat(e["ts"])
+        except Exception:  # noqa: BLE001
+            continue
+        if e_dt >= horizon:
+            future_events.append(e)
+    future_events.sort(key=lambda e: e["ts"])
+    future_events = future_events[:3]
+
+    data = {
+        "fetchedAt": fetched,
+        "sources": SOURCES,
+        "events": future_events,
+        "sections": sections,
+    }
     # 存档保留内部字段，下次才能恢复分组
     archive_rows = [dict(r) for r in kept]
     return data, archive_rows, fetched
@@ -601,16 +675,18 @@ def main() -> int:
         return 1
 
     this_year = dt.date.today().year
-    fresh = parse(wiki, [this_year, this_year + 1])
+    events: list[dict] = []
+    fresh = parse(wiki, [this_year, this_year + 1], events)
     if len(fresh) < 3:
         print(f"只解析到 {len(fresh)} 条，放弃更新", file=sys.stderr)
         return 1
 
     notes = load_notes()
+    corrections = load_corrections()
     news = fetch_news()
     archived = load_archive()
 
-    data, archive_rows, fetched = build(fresh, archived, notes, news)
+    data, archive_rows, fetched = build(fresh, archived, notes, news, events, corrections)
     total = sum(len(s["rows"]) for s in data["sections"])
     if total == 0:
         print("解析结果为空，放弃更新", file=sys.stderr)
