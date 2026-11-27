@@ -41,7 +41,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_OUT = os.path.join(
     os.path.dirname(HERE), "shanghai-guobao", "web", "launch-schedule-data.js"
 )
-DEFAULT_ARCHIVE = os.path.join(HERE, "data", "launch-archive.json")
+# 存档归 GitHub Actions 所有：在 CI 里读写仓库里的那份，
+# 本地跑用一份不跟踪的文件，避免本地和工作流同时改同一个文件而冲突。
+DEFAULT_ARCHIVE = os.path.join(
+    HERE,
+    "data",
+    "launch-archive.json" if os.environ.get("CI") else "local-archive.json",
+)
 DEFAULT_NOTES = os.path.join(HERE, "launch-notes.json")
 
 OUT = os.environ.get("LAUNCH_OUT") or DEFAULT_OUT
