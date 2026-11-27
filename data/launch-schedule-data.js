@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-11-27T00:57:09.000Z",
+  "fetchedAt": "2026-11-27T02:49:29.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -43,6 +43,17 @@ window.LAUNCH_SCHEDULE = {
     {
       "label": "中国航天科技集团",
       "url": "https://www.spacechina.com/"
+    }
+  ],
+  "events": [
+    {
+      "ts": "2026-11-30T05:06:00+08:00",
+      "dateText": "11-30",
+      "timeText": "05:06-36",
+      "title": "神舟二十三号返回",
+      "place": "东风着陆场",
+      "basis": "航警推算",
+      "level": "mid"
     }
   ],
   "sections": [
@@ -81,7 +92,8 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           },
-          "state": "upcoming"
+          "state": "upcoming",
+          "confirmed": true
         },
         {
           "id": "中科卫星12-13",
@@ -112,7 +124,8 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           },
-          "state": "upcoming"
+          "state": "upcoming",
+          "confirmed": true
         },
         {
           "id": "海上首飞 3星",
@@ -148,7 +161,8 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           },
-          "state": "upcoming"
+          "state": "upcoming",
+          "confirmed": true
         },
         {
           "id": "迪迩六号(B300-L03) 迪迩十一号(B300-F01)",
@@ -183,7 +197,8 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           },
-          "state": "upcoming"
+          "state": "upcoming",
+          "confirmed": true
         },
         {
           "id": "星网低轨31A-I",
@@ -210,7 +225,8 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           },
-          "state": "upcoming"
+          "state": "upcoming",
+          "confirmed": true
         }
       ]
     },
@@ -253,7 +269,8 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           },
-          "state": "upcoming"
+          "state": "upcoming",
+          "confirmed": true
         }
       ]
     },
@@ -264,11 +281,11 @@ window.LAUNCH_SCHEDULE = {
       "note": "发射后保留七天，期间会持续补充官方报道。",
       "rows": [
         {
-          "id": "试验三十号05-06",
+          "id": "遥感四十九号01组",
           "ts": "2026-11-26T17:38:00+08:00",
           "dateText": "11-26",
           "timeText": "17:38",
-          "mission": "试验三十号05-06",
+          "mission": "遥感四十九号01组",
           "rocket": "长征二号丁",
           "orbit": "近地轨道",
           "site": "西昌",
@@ -294,9 +311,22 @@ window.LAUNCH_SCHEDULE = {
                   }
                 ]
               }
+            ],
+            "news": [
+              {
+                "title": "长二丁火箭成功发射遥感四十九号01...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4765681/content.html",
+                "source": "中国航天科技集团"
+              },
+              {
+                "title": "长二丁火箭成功发射遥感四十九号01组卫星",
+                "url": "https://mp.weixin.qq.com/s/iC6bFXZK0v6Wq9eb4wytFQ",
+                "source": "科技日报"
+              }
             ]
           },
-          "state": "done"
+          "state": "done",
+          "confirmed": true
         },
         {
           "id": "神舟二十四号",
@@ -427,7 +457,8 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           },
-          "state": "done"
+          "state": "done",
+          "confirmed": true
         }
       ]
     }
