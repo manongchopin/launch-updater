@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T12:58:19.000Z",
+  "updatedAt": "2026-11-27T14:45:25.000Z",
   "rows": [
     {
       "id": "中科卫星12-13",
@@ -239,7 +239,7 @@
       "basis": "航警推算",
       "level": "mid",
       "tag": null,
-      "_near": true,
+      "_near": false,
       "detail": {
         "summary": "遥感五十号属于中国遥感系列卫星。同系列 03 星于 2026-10-23 由长征六号改在太原发射时，官方说明其「主要用于国土普查、农作物估产和防灾减灾等领域」；本次发射的是 04 星。",
         "blocks": [
@@ -258,8 +258,8 @@
           }
         ]
       },
-      "state": "upcoming",
-      "confirmed": true
+      "state": "done",
+      "confirmed": false
     },
     {
       "id": "遥感四十九号01组",
