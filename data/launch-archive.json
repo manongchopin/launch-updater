@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T13:33:39.000Z",
+  "updatedAt": "2026-11-27T00:57:09.000Z",
   "rows": [
     {
       "id": "遥感五十号04",
@@ -32,8 +32,7 @@
           }
         ]
       },
-      "state": "upcoming",
-      "confirmed": true
+      "state": "upcoming"
     },
     {
       "id": "中科卫星12-13",
@@ -66,8 +65,7 @@
           }
         ]
       },
-      "state": "upcoming",
-      "confirmed": true
+      "state": "upcoming"
     },
     {
       "id": "海上首飞 3星",
@@ -104,8 +102,7 @@
           }
         ]
       },
-      "state": "upcoming",
-      "confirmed": true
+      "state": "upcoming"
     },
     {
       "id": "迪迩六号(B300-L03) 迪迩十一号(B300-F01)",
@@ -142,8 +139,7 @@
           }
         ]
       },
-      "state": "upcoming",
-      "confirmed": true
+      "state": "upcoming"
     },
     {
       "id": "星网低轨31A-I",
@@ -172,8 +168,7 @@
           }
         ]
       },
-      "state": "upcoming",
-      "confirmed": true
+      "state": "upcoming"
     },
     {
       "id": "风云四号M",
@@ -210,8 +205,7 @@
           }
         ]
       },
-      "state": "upcoming",
-      "confirmed": true
+      "state": "upcoming"
     },
     {
       "id": "2星",
@@ -226,8 +220,7 @@
       "level": "low",
       "tag": null,
       "_near": false,
-      "state": "upcoming",
-      "confirmed": true
+      "state": "upcoming"
     },
     {
       "id": "梦舟一号",
@@ -242,8 +235,7 @@
       "level": "low",
       "tag": null,
       "_near": false,
-      "state": "upcoming",
-      "confirmed": true
+      "state": "upcoming"
     },
     {
       "id": "首飞",
@@ -258,15 +250,14 @@
       "level": "low",
       "tag": "首飞",
       "_near": false,
-      "state": "upcoming",
-      "confirmed": true
+      "state": "upcoming"
     },
     {
-      "id": "遥感四十九号01组",
+      "id": "试验三十号05-06",
       "ts": "2026-11-26T17:38:00+08:00",
       "dateText": "11-26",
       "timeText": "17:38",
-      "mission": "遥感四十九号01组",
+      "mission": "试验三十号05-06",
       "rocket": "长征二号丁",
       "orbit": "近地轨道",
       "site": "西昌",
@@ -294,20 +285,9 @@
               }
             ]
           }
-        ],
-        "news": [
-          {
-            "title": "长二丁火箭成功发射遥感四十九号01...",
-            "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4765681/content.html",
-            "source": "中国航天科技集团"
-          }
         ]
       },
-      "state": "done",
-      "_keywords": [
-        "遥感四十九号"
-      ],
-      "confirmed": true
+      "state": "done"
     },
     {
       "id": "神舟二十四号",
@@ -439,8 +419,7 @@
           }
         ]
       },
-      "state": "done",
-      "confirmed": true
+      "state": "done"
     }
   ]
 }
