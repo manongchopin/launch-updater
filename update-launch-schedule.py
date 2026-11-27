@@ -516,6 +516,11 @@ def attach(row: dict, notes: list[dict], news: list[dict]) -> None:
     """
     detail = dict(row.get("detail") or {})
 
+    # 先清掉上一次挂上去的人工字段：任务改名、或 notes 里删了条目之后，
+    # 这些字段不能继续留在 detail 里冒充当前任务。
+    for k in ("summary", "crew", "timeline", "blocks"):
+        detail.pop(k, None)
+
     note = match_note(row["mission"], notes)
     if note:
         if note.get("summary"):
