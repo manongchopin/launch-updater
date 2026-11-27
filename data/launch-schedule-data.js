@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-11-27T04:57:08.000Z",
+  "fetchedAt": "2026-11-27T07:01:37.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -166,9 +166,9 @@ window.LAUNCH_SCHEDULE = {
         },
         {
           "id": "迪迩六号(B300-L03) 迪迩十一号(B300-F01)",
-          "ts": "2026-12-01T17:00:00+08:00",
-          "dateText": "12-01~05",
-          "timeText": "17:00",
+          "ts": "2026-12-02T19:56:00+08:00",
+          "dateText": "12-02",
+          "timeText": "19:56",
           "mission": "迪迩六号(B300-L03) 迪迩十一号(B300-F01)",
           "rocket": "快舟十一号",
           "orbit": "近地轨道",
