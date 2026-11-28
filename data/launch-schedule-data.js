@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-11-28T01:02:53.000Z",
+  "fetchedAt": "2026-11-28T09:45:23.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -331,6 +331,12 @@ window.LAUNCH_SCHEDULE = {
           "detail": {
             "news": [
               {
+                "title": "神舟二十三号和神舟二十四号航天员完成在轨交接",
+                "url": "https://www.cmse.gov.cn/xwzx/202611/t20261128_57909.html",
+                "source": "中国载人航天工程办公室",
+                "date": "2026-11-28"
+              },
+              {
                 "title": "神舟二十四号航天员乘组顺利进驻“天宫” 中外航天员实现首次“太空握手”",
                 "url": "https://www.cmse.gov.cn/xwzx/202611/t20261125_57903.html",
                 "source": "中国载人航天工程办公室",
@@ -357,12 +363,6 @@ window.LAUNCH_SCHEDULE = {
               {
                 "title": "神舟二十四号载人飞行任务新闻发布会召开",
                 "url": "https://www.cmse.gov.cn/xwzx/202611/t20261124_57876.html",
-                "source": "中国载人航天工程办公室",
-                "date": "2026-11-24"
-              },
-              {
-                "title": "官方发布！神舟二十四号飞行乘组简介来了！",
-                "url": "https://www.cmse.gov.cn/xwzx/202611/t20261123_57873.html",
                 "source": "中国载人航天工程办公室",
                 "date": "2026-11-24"
               }
