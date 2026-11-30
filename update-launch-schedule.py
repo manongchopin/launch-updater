@@ -35,6 +35,12 @@ WIKI_API_MIRROR = "https://zh.wikipedia.org/w/index.php"
 PAGE = "中国运载火箭发射列表"
 CMSE_LIST = "https://www.cmse.gov.cn/xwzx/zhxw/"
 CASC_LIST = "https://www.spacechina.com/n25/n2014789/index.html"
+# 新华网「大国科技」「科技快讯」：发射类报道会出现在这两个频道，带日期
+XINHUA_LISTS = (
+    "http://www.news.cn/tech/dgkj/index.html",
+    "http://www.news.cn/tech/kjkx/index.html",
+)
+CNSA_LIST = "https://www.cnsa.gov.cn/n6758823/n6758838/index.html"
 UA = "chopinfisher-launch-schedule/1.0 (https://chopinfisher.com/; personal site)"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -64,6 +70,7 @@ SOURCES = [
     {"label": "交通运输部海事局 · 航行警告", "url": "https://www.msa.gov.cn/"},
     {"label": "国家航天局", "url": "https://www.cnsa.gov.cn/"},
     {"label": "中国航天科技集团", "url": "https://www.spacechina.com/"},
+    {"label": "新华网", "url": "http://www.news.cn/"},
 ]
 
 HEADER = """/* 航天发射预告：数据（由 update-launch-schedule.py 自动生成，不要手改）
@@ -422,9 +429,77 @@ def fetch_news_casc() -> list[dict]:
     return items
 
 
+XINHUA_ITEM_RE = re.compile(
+    r'<div class="tit"><a href="([^"]+)"[^>]*>(.*?)</a></div>\s*'
+    r'<div class="info[^"]*"><div class="time">(\d{4}-\d{2}-\d{2})</div>',
+    re.S,
+)
+
+
+def fetch_news_xinhua() -> list[dict]:
+    """新华网科技频道。发射报道常出现在「大国科技」「科技快讯」。"""
+    out: list[dict] = []
+    for url in XINHUA_LISTS:
+        try:
+            page = get_text(url)
+        except Exception as e:  # noqa: BLE001
+            print(f"新华网抓取失败 {url}：{e}", file=sys.stderr)
+            continue
+        for href, title, date in XINHUA_ITEM_RE.findall(page):
+            title = html_mod.unescape(re.sub(r"<[^>]+>", "", title)).strip()
+            if not title:
+                continue
+            out.append(
+                {
+                    "title": title,
+                    "url": urllib.parse.urljoin(url, href),
+                    "source": "新华网",
+                    "date": date,
+                }
+            )
+    return out
+
+
+CNSA_LI_RE = re.compile(r'<li class="cont_list_li[^"]*"[^>]*>(.*?)</li>', re.S)
+
+
+def fetch_news_cnsa() -> list[dict]:
+    """国家航天局要闻动态。"""
+    try:
+        page = get_text(CNSA_LIST)
+    except Exception as e:  # noqa: BLE001
+        print(f"国家航天局抓取失败：{e}", file=sys.stderr)
+        return []
+
+    out: list[dict] = []
+    for block in CNSA_LI_RE.findall(page):
+        m_href = re.search(r'<a\s+href=\s*"?([^">\s]+)', block)
+        m_tit = re.search(r'<div class="ejlist_cont_tit pc">(.*?)<span', block, re.S)
+        m_date = re.search(r'ejlist_cont_tit_rq[^>]*>(\d{4}-\d{2}-\d{2})', block)
+        if not (m_href and m_tit):
+            continue
+        title = html_mod.unescape(re.sub(r"<[^>]+>", "", m_tit.group(1))).strip()
+        if not title:
+            continue
+        item = {
+            "title": title,
+            "url": urllib.parse.urljoin(CNSA_LIST, m_href.group(1)),
+            "source": "国家航天局",
+        }
+        if m_date:
+            item["date"] = m_date.group(1)
+        out.append(item)
+    return out
+
+
 def fetch_news() -> list[dict]:
     """合并多个新闻源，按标题去重。"""
-    pool = fetch_news_cmse() + fetch_news_casc()
+    pool = (
+        fetch_news_cmse()
+        + fetch_news_casc()
+        + fetch_news_xinhua()
+        + fetch_news_cnsa()
+    )
     seen = set()
     out = []
     for it in pool:
@@ -438,6 +513,60 @@ def fetch_news() -> list[dict]:
 
 def base_name(mission: str) -> str:
     return re.sub(r"\d{2,}-\d+$", "", mission).strip()
+
+
+ROCKET_SHORT = {
+    "长征二号": "长二", "长征三号": "长三", "长征四号": "长四",
+    "长征五号": "长五", "长征六号": "长六", "长征七号": "长七",
+    "长征八号": "长八", "长征十一号": "长十一", "长征十二号": "长十二",
+}
+
+
+def rocket_short(rocket: str) -> str:
+    """长征六号丙 -> 长六丙；长征二号丁 -> 长二丁。"""
+    for full, short in ROCKET_SHORT.items():
+        if rocket.startswith(full):
+            tail = rocket[len(full):].strip()
+            return short + tail
+    return ""
+
+
+def match_news_by_rocket(row: dict, items: list[dict]) -> list[dict]:
+    """兜底：靠「火箭型号 + 发射」认出通稿。
+
+    有些报道标题只写火箭不写载荷（「一箭四星！长征六号丙运载火箭发射成功」），
+    关键词匹配不到。这里同时认全称和简称；有日期就要求前后 3 天内，
+    没有日期只在候选项唯一时才采用，避免张冠李戴。
+    """
+    day = (row.get("ts") or "")[:10]
+    rocket = row.get("rocket") or ""
+    short = rocket_short(rocket)
+    names = [n for n in (short, rocket) if n]
+    if not names:
+        return []
+
+    try:
+        launch_day = dt.date.fromisoformat(day)
+    except Exception:  # noqa: BLE001
+        launch_day = None
+
+    hit = []
+    for it in items:
+        title = it.get("title", "")
+        if not any(n in title for n in names):
+            continue
+        if "发射" not in title and "升空" not in title:
+            continue
+        d = it.get("date")
+        if d and launch_day:
+            try:
+                if abs((dt.date.fromisoformat(d) - launch_day).days) > 3:
+                    continue
+            except Exception:  # noqa: BLE001
+                pass
+        hit.append(it)
+
+    return hit[:1] if len(hit) == 1 else []
 
 
 def match_news(row: dict, items: list[dict], keywords: list[str]) -> list[dict]:
@@ -543,7 +672,11 @@ def attach(row: dict, notes: list[dict], news: list[dict]) -> None:
     manual = list(note.get("news", []) if note else [])
 
     pool: dict[tuple, dict] = {}
-    for it in match_news(row, news, keywords) + manual + (detail.get("news") or []):
+    matched = match_news(row, news, keywords)
+    if not matched:
+        matched = match_news_by_rocket(row, news)
+
+    for it in matched + manual + (detail.get("news") or []):
         pool[(it.get("title"), it.get("url"))] = it
     if pool:
         detail["news"] = sorted(
