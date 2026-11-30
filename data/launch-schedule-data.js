@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-11-30T11:24:55.000Z",
+  "fetchedAt": "2026-11-30T11:43:55.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -43,6 +43,10 @@ window.LAUNCH_SCHEDULE = {
     {
       "label": "中国航天科技集团",
       "url": "https://www.spacechina.com/"
+    },
+    {
+      "label": "新华网",
+      "url": "http://www.news.cn/"
     }
   ],
   "events": [],
@@ -274,11 +278,15 @@ window.LAUNCH_SCHEDULE = {
           "basis": "航警推算",
           "level": "mid",
           "detail": {
-            "summary": "中科卫星（AIRSAT）星座的第二批组网星，由中科卫星科技集团研制。12 星即「天合 02 星」，13 星即「北部湾 3 号」，两星于 10 月 30 日通过出厂评审，计划 11 月下旬在太原发射。",
+            "summary": "一箭四星。长征六号丙遥三在太原发射，将天基云技术验证 01、02 星与中科卫星 12 星（天合 02 星）、13 星（北部湾 3 号）共 4 颗卫星送入预定轨道。此次任务是长征系列运载火箭的第 683 次飞行。",
             "blocks": [
               {
-                "title": "两颗卫星",
+                "title": "一箭四星",
                 "items": [
+                  {
+                    "k": "天基云技术验证 01 / 02",
+                    "v": "银河航天研制"
+                  },
                   {
                     "k": "中科卫星 12",
                     "v": "天合 02 星"
@@ -289,10 +297,29 @@ window.LAUNCH_SCHEDULE = {
                   }
                 ]
               }
+            ],
+            "news": [
+              {
+                "title": "一箭四星 长征六号丙遥三运载火箭发射成功",
+                "url": "https://www.news.cn/20261129/efa8d9a2f59249778c752d2d56373b84/c.html",
+                "source": "新华社",
+                "date": "2026-11-29"
+              },
+              {
+                "title": "长征六号丙遥三运载火箭发射成功",
+                "url": "https://news.cnr.cn/native/gd/kx/20261129/t20261129_527886803.shtml",
+                "source": "央视新闻",
+                "date": "2026-11-29"
+              },
+              {
+                "title": "一箭四星！长征六号丙运载火箭发射成...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4767221/content.html",
+                "source": "中国航天科技集团"
+              }
             ]
           },
           "state": "done",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "遥感五十号04",
@@ -407,10 +434,10 @@ window.LAUNCH_SCHEDULE = {
                 "date": "2026-11-25"
               },
               {
-                "title": "神舟二十四号载人飞行任务新闻发布会召开",
-                "url": "https://www.cmse.gov.cn/xwzx/202611/t20261124_57876.html",
-                "source": "中国载人航天工程办公室",
-                "date": "2026-11-24"
+                "title": "神舟二十四号载人飞船发射取得圆满成功",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10818580/content.html",
+                "source": "国家航天局",
+                "date": "2026-11-25"
               }
             ],
             "summary": "中国空间站首次迎来外籍航天员。神舟二十四号乘组由汤洪波、武毅与巴基斯坦载荷专家穆罕默德·齐尚·阿里组成，汤洪波担任指令长。本次任务同时完成乘组轮换：神舟二十三号乘组部分成员将乘返回舱下行，一名航天员转入长期驻留。",
@@ -451,7 +478,7 @@ window.LAUNCH_SCHEDULE = {
               },
               {
                 "date": "11-30",
-                "text": "神舟二十三号返回舱着陆东风着陆场，张志远、黎家盈与齐尚·阿里返回（预计）"
+                "text": "神舟二十三号返回舱着陆东风着陆场，3 名航天员安全出舱"
               }
             ],
             "blocks": [
@@ -485,7 +512,22 @@ window.LAUNCH_SCHEDULE = {
                   },
                   {
                     "k": "返回",
-                    "v": "东风着陆场 · 预计 11-30 05:06–06:36"
+                    "v": "11-30 05:06-06:36 · 东风着陆场"
+                  },
+                  {
+                    "k": "着陆",
+                    "v": "返回舱成功着陆",
+                    "url": "https://www.cmse.gov.cn/xwzx/202611/t20261130_57959.html"
+                  },
+                  {
+                    "k": "出舱",
+                    "v": "3 名航天员安全顺利出舱",
+                    "url": "https://www.cmse.gov.cn/xwzx/202611/t20261130_57963.html"
+                  },
+                  {
+                    "k": "抵京",
+                    "v": "3 名航天员平安抵京",
+                    "url": "https://www.cmse.gov.cn/xwzx/202611/t20261130_57964.html"
                   }
                 ]
               }
