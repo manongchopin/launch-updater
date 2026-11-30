@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T14:13:22.000Z",
+  "updatedAt": "2026-11-30T16:13:24.000Z",
   "rows": [
     {
       "id": "海上首飞 3星",
@@ -218,8 +218,8 @@
       "level": "low",
       "tag": null,
       "_near": false,
-      "state": "upcoming",
-      "confirmed": true
+      "state": "done",
+      "confirmed": false
     },
     {
       "id": "梦舟一号",
@@ -234,8 +234,8 @@
       "level": "low",
       "tag": null,
       "_near": false,
-      "state": "upcoming",
-      "confirmed": true
+      "state": "done",
+      "confirmed": false
     },
     {
       "id": "首飞",
@@ -250,8 +250,8 @@
       "level": "low",
       "tag": "首飞",
       "_near": false,
-      "state": "upcoming",
-      "confirmed": true
+      "state": "done",
+      "confirmed": false
     },
     {
       "id": "中科卫星12-13",

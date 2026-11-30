@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-11-30T14:13:22.000Z",
+  "fetchedAt": "2026-11-30T16:13:24.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -266,6 +266,49 @@ window.LAUNCH_SCHEDULE = {
       "sub": "保留 7 天",
       "note": "发射后保留七天，期间会持续补充官方报道。",
       "rows": [
+        {
+          "id": "2星",
+          "ts": "2026-12-01T00:00:00+08:00",
+          "dateText": "12 月",
+          "timeText": "",
+          "mission": "2星",
+          "rocket": "力箭一号",
+          "orbit": "近地轨道",
+          "site": "黄海 · 海阳近海",
+          "basis": "待定",
+          "level": "low",
+          "state": "done",
+          "confirmed": false
+        },
+        {
+          "id": "梦舟一号",
+          "ts": "2026-12-01T00:00:00+08:00",
+          "dateText": "12 月",
+          "timeText": "",
+          "mission": "梦舟一号",
+          "rocket": "长征十号甲",
+          "orbit": "近地轨道",
+          "site": "文昌",
+          "basis": "待定",
+          "level": "low",
+          "state": "done",
+          "confirmed": false
+        },
+        {
+          "id": "首飞",
+          "ts": "2026-12-01T00:00:00+08:00",
+          "dateText": "12 月",
+          "timeText": "",
+          "mission": "首飞",
+          "rocket": "长征十二号海",
+          "orbit": "近地轨道",
+          "site": "黄海 · 海阳近海",
+          "basis": "待定",
+          "level": "low",
+          "tag": "首飞",
+          "state": "done",
+          "confirmed": false
+        },
         {
           "id": "中科卫星12-13",
           "ts": "2026-11-29T11:54:00+08:00",
