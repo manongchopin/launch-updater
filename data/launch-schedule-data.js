@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-11-30T11:43:55.000Z",
+  "fetchedAt": "2026-11-30T12:13:23.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -278,6 +278,25 @@ window.LAUNCH_SCHEDULE = {
           "basis": "航警推算",
           "level": "mid",
           "detail": {
+            "news": [
+              {
+                "title": "一箭四星 长征六号丙遥三运载火箭发射成功",
+                "url": "https://www.news.cn/20261129/efa8d9a2f59249778c752d2d56373b84/c.html",
+                "source": "新华社",
+                "date": "2026-11-29"
+              },
+              {
+                "title": "长征六号丙遥三运载火箭发射成功",
+                "url": "https://news.cnr.cn/native/gd/kx/20261129/t20261129_527886803.shtml",
+                "source": "央视新闻",
+                "date": "2026-11-29"
+              },
+              {
+                "title": "一箭四星！长征六号丙运载火箭发射成...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4767221/content.html",
+                "source": "中国航天科技集团"
+              }
+            ],
             "summary": "一箭四星。长征六号丙遥三在太原发射，将天基云技术验证 01、02 星与中科卫星 12 星（天合 02 星）、13 星（北部湾 3 号）共 4 颗卫星送入预定轨道。此次任务是长征系列运载火箭的第 683 次飞行。",
             "blocks": [
               {
@@ -296,25 +315,6 @@ window.LAUNCH_SCHEDULE = {
                     "v": "北部湾 3 号"
                   }
                 ]
-              }
-            ],
-            "news": [
-              {
-                "title": "一箭四星 长征六号丙遥三运载火箭发射成功",
-                "url": "https://www.news.cn/20261129/efa8d9a2f59249778c752d2d56373b84/c.html",
-                "source": "新华社",
-                "date": "2026-11-29"
-              },
-              {
-                "title": "长征六号丙遥三运载火箭发射成功",
-                "url": "https://news.cnr.cn/native/gd/kx/20261129/t20261129_527886803.shtml",
-                "source": "央视新闻",
-                "date": "2026-11-29"
-              },
-              {
-                "title": "一箭四星！长征六号丙运载火箭发射成...",
-                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4767221/content.html",
-                "source": "中国航天科技集团"
               }
             ]
           },
