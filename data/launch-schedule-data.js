@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-11-29T22:27:24.000Z",
+  "fetchedAt": "2026-11-30T06:00:41.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -45,17 +45,7 @@ window.LAUNCH_SCHEDULE = {
       "url": "https://www.spacechina.com/"
     }
   ],
-  "events": [
-    {
-      "ts": "2026-11-30T05:06:00+08:00",
-      "dateText": "11-30",
-      "timeText": "05:06-36",
-      "title": "神舟二十三号返回",
-      "place": "东风着陆场",
-      "basis": "航警推算",
-      "level": "mid"
-    }
-  ],
+  "events": [],
   "sections": [
     {
       "key": "near",
@@ -357,14 +347,14 @@ window.LAUNCH_SCHEDULE = {
           "detail": {
             "news": [
               {
-                "title": "长二丁火箭成功发射遥感四十九号01...",
-                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4765681/content.html",
-                "source": "中国航天科技集团"
-              },
-              {
                 "title": "长二丁火箭成功发射遥感四十九号01组卫星",
                 "url": "https://mp.weixin.qq.com/s/iC6bFXZK0v6Wq9eb4wytFQ",
                 "source": "科技日报"
+              },
+              {
+                "title": "长二丁火箭成功发射遥感四十九号01...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4765681/content.html",
+                "source": "中国航天科技集团"
               }
             ],
             "summary": "遥感四十九号01组卫星主要用于科学试验、国土资源普查、农产品估产和防灾减灾等领域（新华社口径）。此次发射是长征系列运载火箭的第 681 次飞行。"
