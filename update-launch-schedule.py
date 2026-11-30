@@ -539,8 +539,11 @@ def attach(row: dict, notes: list[dict], news: list[dict]) -> None:
             detail["blocks"] = note["blocks"]
 
     keywords = list(note.get("match", []) if note else []) + list(row.get("_keywords") or [])
+    # 新闻源覆盖不到的任务，可以在 notes 里手工挂链接
+    manual = list(note.get("news", []) if note else [])
+
     pool: dict[tuple, dict] = {}
-    for it in match_news(row, news, keywords) + (detail.get("news") or []):
+    for it in match_news(row, news, keywords) + manual + (detail.get("news") or []):
         pool[(it.get("title"), it.get("url"))] = it
     if pool:
         detail["news"] = sorted(

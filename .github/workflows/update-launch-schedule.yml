@@ -2,8 +2,9 @@ name: 更新航天发射预告
 
 on:
   schedule:
-    # 每 2 小时一次；发射前后报道更新快，天级频率跟不上
-    - cron: "0 */2 * * *"
+    # 每 2 小时一次。刻意避开整点：:00 是 GitHub 调度器最拥堵的时段，
+    # 任务被延迟或丢弃的概率最高。
+    - cron: "13 */2 * * *"
   workflow_dispatch:
 
 permissions:
