@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-01T04:34:20.000Z",
+  "fetchedAt": "2026-12-01T04:39:52.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -47,6 +47,10 @@ window.LAUNCH_SCHEDULE = {
     {
       "label": "新华网",
       "url": "http://www.news.cn/"
+    },
+    {
+      "label": "科技日报",
+      "url": "https://www.stdaily.com/"
     }
   ],
   "events": [],
@@ -242,6 +246,26 @@ window.LAUNCH_SCHEDULE = {
           "level": "mid",
           "tag": "首飞",
           "detail": {
+            "news": [
+              {
+                "title": "新华社消息丨我国成功发射天罡系统01组卫星",
+                "url": "http://www.news.cn/tech/20261201/cc8750ac73a1456bb74a4f35ca24c022/c.html",
+                "source": "新华网",
+                "date": "2026-12-01"
+              },
+              {
+                "title": "一箭3星，力箭一号首次海射圆满成功",
+                "url": "https://www.stdaily.com/web/gdxw/2026-12/01/content_622269.html",
+                "source": "科技日报",
+                "date": "2026-12-01"
+              },
+              {
+                "title": "一箭三星！力箭一号运载火箭首次海上发射任务成功",
+                "url": "https://finance.cnr.cn/ycbd/20261201/t20261201_527888548.shtml",
+                "source": "央广网",
+                "date": "2026-12-01"
+              }
+            ],
             "summary": "力箭一号遥十七的首次海上发射，一箭三星，把天罡系统 01 组送入约 1100 公里的太阳同步轨道。该批卫星主要用于开展基于低轨卫星的高精度导航增强试验。这是力箭一号第 17 次飞行，也是它第一次从海上平台起飞。",
             "blocks": [
               {
@@ -264,26 +288,6 @@ window.LAUNCH_SCHEDULE = {
                     "v": "低轨卫星高精度导航增强试验"
                   }
                 ]
-              }
-            ],
-            "news": [
-              {
-                "title": "新华社消息丨我国成功发射天罡系统01组卫星",
-                "url": "http://www.news.cn/tech/20261201/cc8750ac73a1456bb74a4f35ca24c022/c.html",
-                "source": "新华网",
-                "date": "2026-12-01"
-              },
-              {
-                "title": "一箭3星，力箭一号首次海射圆满成功",
-                "url": "https://www.stdaily.com/web/gdxw/2026-12/01/content_622269.html",
-                "source": "科技日报",
-                "date": "2026-12-01"
-              },
-              {
-                "title": "一箭三星！力箭一号运载火箭首次海上发射任务成功",
-                "url": "https://finance.cnr.cn/ycbd/20261201/t20261201_527888548.shtml",
-                "source": "央广网",
-                "date": "2026-12-01"
               }
             ]
           },
