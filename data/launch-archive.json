@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T04:13:19.000Z",
+  "updatedAt": "2026-12-01T04:34:20.000Z",
   "rows": [
     {
       "id": "迪迩六号(B300-L03) 迪迩十一号(B300-F01)",
@@ -168,90 +168,69 @@
       "confirmed": true
     },
     {
-      "id": "2星",
-      "ts": "2026-12-01T00:00:00+08:00",
-      "dateText": "12 月",
-      "timeText": "",
-      "mission": "2星",
-      "rocket": "力箭一号",
-      "orbit": "近地轨道",
-      "site": "黄海 · 海阳近海",
-      "basis": "待定",
-      "level": "low",
-      "tag": null,
-      "_near": false,
-      "state": "done",
-      "confirmed": false
-    },
-    {
-      "id": "梦舟一号",
-      "ts": "2026-12-01T00:00:00+08:00",
-      "dateText": "12 月",
-      "timeText": "",
-      "mission": "梦舟一号",
-      "rocket": "长征十号甲",
-      "orbit": "近地轨道",
-      "site": "文昌",
-      "basis": "待定",
-      "level": "low",
-      "tag": null,
-      "_near": false,
-      "state": "done",
-      "confirmed": false
-    },
-    {
-      "id": "首飞",
-      "ts": "2026-12-01T00:00:00+08:00",
-      "dateText": "12 月",
-      "timeText": "",
-      "mission": "首飞",
-      "rocket": "长征十二号海",
-      "orbit": "近地轨道",
-      "site": "黄海 · 海阳近海",
-      "basis": "待定",
-      "level": "low",
-      "tag": "首飞",
-      "_near": false,
-      "state": "done",
-      "confirmed": false
-    },
-    {
-      "id": "海上首飞 3星",
+      "id": "天罡系统01组",
       "ts": "2026-12-01T09:49:00+08:00",
       "dateText": "12-01",
       "timeText": "09:49",
-      "mission": "海上首飞 3星",
+      "mission": "天罡系统01组",
       "rocket": "力箭一号",
       "orbit": "太阳同步轨道",
-      "site": "南海 · 江门近海",
+      "site": "广东 · 阳江近海",
       "basis": "航警推算",
       "level": "mid",
       "tag": "首飞",
       "_near": false,
       "detail": {
-        "summary": "力箭一号的首次海上发射，也是中科宇航「海上机动专项发射」的第一次实践。此前力箭一号已在陆上完成多次「一箭多星」商业发射，本次以「一箭 3 星」方式从南海江门近海的海上平台起飞。",
+        "summary": "力箭一号遥十七的首次海上发射，一箭三星，把天罡系统 01 组送入约 1100 公里的太阳同步轨道。该批卫星主要用于开展基于低轨卫星的高精度导航增强试验。这是力箭一号第 17 次飞行，也是它第一次从海上平台起飞。",
         "blocks": [
           {
             "title": "任务信息",
             "items": [
               {
                 "k": "火箭",
-                "v": "力箭一号 · 中科宇航"
+                "v": "力箭一号遥十七 · 中科宇航"
               },
               {
                 "k": "方式",
-                "v": "海上平台 · 一箭 3 星"
+                "v": "海上机动发射 · 一箭 3 星"
               },
               {
-                "k": "意义",
-                "v": "力箭一号首次海上发射"
+                "k": "轨道",
+                "v": "约 1100 km 太阳同步轨道"
+              },
+              {
+                "k": "载荷用途",
+                "v": "低轨卫星高精度导航增强试验"
               }
             ]
+          }
+        ],
+        "news": [
+          {
+            "title": "新华社消息丨我国成功发射天罡系统01组卫星",
+            "url": "http://www.news.cn/tech/20261201/cc8750ac73a1456bb74a4f35ca24c022/c.html",
+            "source": "新华网",
+            "date": "2026-12-01"
+          },
+          {
+            "title": "一箭3星，力箭一号首次海射圆满成功",
+            "url": "https://www.stdaily.com/web/gdxw/2026-12/01/content_622269.html",
+            "source": "科技日报",
+            "date": "2026-12-01"
+          },
+          {
+            "title": "一箭三星！力箭一号运载火箭首次海上发射任务成功",
+            "url": "https://finance.cnr.cn/ycbd/20261201/t20261201_527888548.shtml",
+            "source": "央广网",
+            "date": "2026-12-01"
           }
         ]
       },
       "state": "done",
-      "confirmed": false
+      "confirmed": true,
+      "_keywords": [
+        "天罡"
+      ]
     },
     {
       "id": "中科卫星12-13",
