@@ -614,6 +614,8 @@ def apply_corrections(rows: list[dict], corrections: list[dict]) -> None:
             if c.get("rename"):
                 r["mission"] = c["rename"]
                 r["id"] = c["rename"]
+            if c.get("site"):
+                r["site"] = c["site"]
             if c.get("keywords"):
                 r["_keywords"] = list(c["keywords"]) + list(r.get("_keywords") or [])
 
@@ -719,6 +721,9 @@ def build(fresh, archived, notes, news, events, corrections):
         except Exception:  # noqa: BLE001
             continue
         if ts_dt.date() < cutoff:
+            continue
+        # 只有月份、没有具体日期的条目太模糊，不进页面也不进存档
+        if r.get("dateText", "").endswith(" 月"):
             continue
         r["state"] = "done" if ts_dt < now else "upcoming"
         if r["state"] == "done":
