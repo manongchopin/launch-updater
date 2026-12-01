@@ -41,6 +41,8 @@ XINHUA_LISTS = (
     "http://www.news.cn/tech/kjkx/index.html",
 )
 CNSA_LIST = "https://www.cnsa.gov.cn/n6758823/n6758838/index.html"
+# 科技日报：商业航天（中科宇航、蓝箭等）的发射报道会出现在这里
+STDAILY_LIST = "https://www.stdaily.com/web/rdxw/node_327.html"
 UA = "chopinfisher-launch-schedule/1.0 (https://chopinfisher.com/; personal site)"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -71,6 +73,7 @@ SOURCES = [
     {"label": "国家航天局", "url": "https://www.cnsa.gov.cn/"},
     {"label": "中国航天科技集团", "url": "https://www.spacechina.com/"},
     {"label": "新华网", "url": "http://www.news.cn/"},
+    {"label": "科技日报", "url": "https://www.stdaily.com/"},
 ]
 
 HEADER = """/* 航天发射预告：数据（由 update-launch-schedule.py 自动生成，不要手改）
@@ -492,6 +495,37 @@ def fetch_news_cnsa() -> list[dict]:
     return out
 
 
+STDAILY_ITEM_RE = re.compile(
+    r'<h3>\s*<a href="([^"]+)"[^>]*>(.*?)</a>\s*</h3>'
+    r'.*?<div class="sourthTime">.*?(\d{4}-\d{2}-\d{2})',
+    re.S,
+)
+
+
+def fetch_news_stdaily() -> list[dict]:
+    """科技日报。国家队之外，商业航天的发射报道主要靠它。"""
+    try:
+        page = get_text(STDAILY_LIST)
+    except Exception as e:  # noqa: BLE001
+        print(f"科技日报抓取失败：{e}", file=sys.stderr)
+        return []
+
+    out: list[dict] = []
+    for href, title, date in STDAILY_ITEM_RE.findall(page):
+        title = html_mod.unescape(re.sub(r"<[^>]+>", "", title)).strip()
+        if not title:
+            continue
+        out.append(
+            {
+                "title": title,
+                "url": urllib.parse.urljoin(STDAILY_LIST, href),
+                "source": "科技日报",
+                "date": date,
+            }
+        )
+    return out
+
+
 def fetch_news() -> list[dict]:
     """合并多个新闻源，按标题去重。"""
     pool = (
@@ -499,6 +533,7 @@ def fetch_news() -> list[dict]:
         + fetch_news_casc()
         + fetch_news_xinhua()
         + fetch_news_cnsa()
+        + fetch_news_stdaily()
     )
     seen = set()
     out = []
