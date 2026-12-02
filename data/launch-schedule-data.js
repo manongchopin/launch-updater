@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-02T00:13:22.000Z",
+  "fetchedAt": "2026-12-02T02:13:20.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -247,6 +247,12 @@ window.LAUNCH_SCHEDULE = {
           "tag": "首飞",
           "detail": {
             "news": [
+              {
+                "title": "“一箭3星” 力箭一号首次海上发射任务取得成功",
+                "url": "http://www.news.cn/tech/20261202/4ef73363351448388cf860f9c80a7ed0/c.html",
+                "source": "新华网",
+                "date": "2026-12-02"
+              },
               {
                 "title": "一箭3星，力箭一号首次海射圆满成功",
                 "url": "https://www.stdaily.com/web/gdxw/2026-12/01/content_622269.html",

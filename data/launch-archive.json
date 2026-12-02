@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T00:13:22.000Z",
+  "updatedAt": "2026-12-02T02:13:20.000Z",
   "rows": [
     {
       "id": "迪迩六号(B300-L03) 迪迩十一号(B300-F01)",
@@ -182,6 +182,12 @@
       "_near": false,
       "detail": {
         "news": [
+          {
+            "title": "“一箭3星” 力箭一号首次海上发射任务取得成功",
+            "url": "http://www.news.cn/tech/20261202/4ef73363351448388cf860f9c80a7ed0/c.html",
+            "source": "新华网",
+            "date": "2026-12-02"
+          },
           {
             "title": "一箭3星，力箭一号首次海射圆满成功",
             "url": "https://www.stdaily.com/web/gdxw/2026-12/01/content_622269.html",
