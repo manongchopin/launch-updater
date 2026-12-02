@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T10:13:31.000Z",
+  "updatedAt": "2026-12-02T12:13:21.000Z",
   "rows": [
     {
       "id": "星网低轨31A-I",
@@ -141,7 +141,7 @@
       "basis": "航警推算",
       "level": "mid",
       "tag": null,
-      "_near": true,
+      "_near": false,
       "detail": {
         "summary": "紫微科技研制的两艘小型飞船：迪迩六号（B300-L03，留轨版）与迪迩十一号（B300-F01，返回版）。两者计划由快舟十一号发射，运行在约 360 公里、倾角 41.5° 的近地轨道，发射总质量约 1400 千克。",
         "blocks": [
@@ -164,8 +164,8 @@
           }
         ]
       },
-      "state": "upcoming",
-      "confirmed": true
+      "state": "done",
+      "confirmed": false
     },
     {
       "id": "天罡系统01组",
