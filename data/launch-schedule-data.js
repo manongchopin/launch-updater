@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-03T04:13:31.000Z",
+  "fetchedAt": "2026-12-03T06:14:04.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -61,6 +61,20 @@ window.LAUNCH_SCHEDULE = {
       "sub": "时刻已定 · 北京时间",
       "note": "时刻由航行通告反推，可能在临射前微调；实际发射以官方公告为准。点击任意一行查看详情。",
       "rows": [
+        {
+          "id": "五十三号04-06 遥感五十六号16-18",
+          "ts": "2026-12-10T09:00:00+08:00",
+          "dateText": "12-10~15",
+          "timeText": "09:00",
+          "mission": "五十三号04-06 遥感五十六号16-18",
+          "rocket": "长征四号乙",
+          "orbit": "近地轨道",
+          "site": "酒泉",
+          "basis": "航警推算",
+          "level": "mid",
+          "state": "upcoming",
+          "confirmed": true
+        },
         {
           "id": "星网低轨31A-I",
           "ts": "2026-12-10T16:00:00+08:00",
