@@ -742,6 +742,13 @@ def build(fresh, archived, notes, news, events, corrections):
     for src in archived:
         if src.get("mission") in fresh_names:
             continue
+        # 存档只用来保留「已经发射过」的任务。未来任务一律以维基为准，
+        # 否则维基撤掉（取消、改名、推迟到别的型号）的任务会一直挂在页面上。
+        try:
+            if dt.datetime.fromisoformat(src["ts"]) >= now:
+                continue
+        except Exception:  # noqa: BLE001
+            continue
         rows.append(dict(src))
 
     # 先校正载荷名，再做报道匹配，否则校正后的关键词用不上
