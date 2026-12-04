@@ -28,6 +28,7 @@ import os
 import re
 import ssl
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -123,25 +124,33 @@ CA_CANDIDATES = (
 )
 
 
-def get_text(url: str, timeout: int = 30) -> str:
-    """抓一个页面。python.org 的 macOS Python 不带根证书，逐个 CA 试。"""
+def get_text(url: str, timeout: int = 30, attempts: int = 3) -> str:
+    """抓一个页面，失败自动重试。
+
+    GitHub 的 runner 偶发连不上维基（连接被秒拒或超时），一次失败不该让整次运行作废。
+    python.org 的 macOS Python 不带根证书，所以逐个 CA 试。
+    """
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     cafiles: list[str | None] = [None]
     cafiles += [ca for ca in CA_CANDIDATES if os.path.exists(ca)]
 
     last: Exception | None = None
-    for ca in cafiles:
-        try:
-            ctx = (
-                ssl.create_default_context(cafile=ca)
-                if ca
-                else ssl.create_default_context()
-            )
-            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
-                return r.read().decode("utf-8", "replace")
-        except Exception as e:  # noqa: BLE001 - 逐个 CA 试，最后统一报错
-            last = e
-    raise RuntimeError(f"抓取失败 {url}：{last}")
+    for attempt in range(attempts):
+        for ca in cafiles:
+            try:
+                ctx = (
+                    ssl.create_default_context(cafile=ca)
+                    if ca
+                    else ssl.create_default_context()
+                )
+                with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+                    return r.read().decode("utf-8", "replace")
+            except Exception as e:  # noqa: BLE001 - 逐个 CA 试，最后统一报错
+                last = e
+        if attempt < attempts - 1:
+            time.sleep(2 * (attempt + 1))
+
+    raise RuntimeError(f"抓取失败 {url}（已重试 {attempts} 次）：{last}")
 
 
 def fetch_wikitext() -> str:
@@ -171,7 +180,11 @@ def strip_markup(s: str) -> str:
 def year_sections(text: str) -> dict[int, str]:
     """按标题切块，只保留标题是纯年份的章节。"""
     heading = re.compile(r"^={2,6}\s*.*?\s*={2,6}\s*$")
-    year_head = re.compile(r"^={2,6}\s*(\d{4})\s*={2,6}\s*$")
+    # 维基会把年份合并成区间标题，如「=== 2026 - 2027 ===」，
+    # 所以取标题里的第一个四位年份作为这一块的代表年份。
+    year_head = re.compile(
+        r"^={2,6}\s*(\d{4})(?:\s*[-–—~至]\s*\d{4})?\s*年?\s*={2,6}\s*$"
+    )
 
     out: dict[int, str] = {}
     cur: int | None = None
