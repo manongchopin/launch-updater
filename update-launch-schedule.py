@@ -34,15 +34,26 @@ import urllib.request
 WIKI_API_MIRROR = "https://zh.wikipedia.org/w/index.php"
 PAGE = "中国运载火箭发射列表"
 CMSE_LIST = "https://www.cmse.gov.cn/xwzx/zhxw/"
+# 载人航天新闻翻得快，多抓两页把窗口拉到两三周
+CMSE_PAGES = (CMSE_LIST, CMSE_LIST + "index_1.html", CMSE_LIST + "index_2.html")
 CASC_LIST = "https://www.spacechina.com/n25/n2014789/index.html"
 # 新华网「大国科技」「科技快讯」：发射类报道会出现在这两个频道，带日期
 XINHUA_LISTS = (
     "http://www.news.cn/tech/dgkj/index.html",
     "http://www.news.cn/tech/kjkx/index.html",
+    "http://www.news.cn/tech/index.html",
+    "http://www.xinhuanet.com/tech/",
 )
 CNSA_LIST = "https://www.cnsa.gov.cn/n6758823/n6758838/index.html"
 # 科技日报：商业航天（中科宇航、蓝箭等）的发射报道会出现在这里
 STDAILY_LIST = "https://www.stdaily.com/web/rdxw/node_327.html"
+# 科技日报每页只放一天多的量，翻到第 4 页约覆盖 4 天
+STDAILY_PAGES = (
+    STDAILY_LIST,
+    "https://www.stdaily.com/web/rdxw/node_327_2.html",
+    "https://www.stdaily.com/web/rdxw/node_327_3.html",
+    "https://www.stdaily.com/web/rdxw/node_327_4.html",
+)
 UA = "chopinfisher-launch-schedule/1.0 (https://chopinfisher.com/; personal site)"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -360,25 +371,25 @@ NEWS_ITEM_RE = re.compile(
 
 def fetch_news_cmse() -> list[dict]:
     """载人航天工程办公室的综合新闻，带日期。主要覆盖神舟、天舟。"""
-    try:
-        page = get_text(CMSE_LIST)
-    except Exception as e:  # noqa: BLE001
-        print(f"载人航天新闻抓取失败：{e}", file=sys.stderr)
-        return []
-
     items = []
-    for href, title, date in NEWS_ITEM_RE.findall(page):
-        title = html_mod.unescape(re.sub(r"<[^>]+>", "", title)).strip()
-        if not title:
+    for url in CMSE_PAGES:
+        try:
+            page = get_text(url)
+        except Exception as e:  # noqa: BLE001
+            print(f"载人航天新闻抓取失败 {url}：{e}", file=sys.stderr)
             continue
-        items.append(
-            {
-                "title": title,
-                "url": urllib.parse.urljoin(CMSE_LIST, href),
-                "source": "中国载人航天工程办公室",
-                "date": date,
-            }
-        )
+        for href, title, date in NEWS_ITEM_RE.findall(page):
+            title = html_mod.unescape(re.sub(r"<[^>]+>", "", title)).strip()
+            if not title:
+                continue
+            items.append(
+                {
+                    "title": title,
+                    "url": urllib.parse.urljoin(url, href),
+                    "source": "中国载人航天工程办公室",
+                    "date": date,
+                }
+            )
     return items
 
 
@@ -504,25 +515,25 @@ STDAILY_ITEM_RE = re.compile(
 
 def fetch_news_stdaily() -> list[dict]:
     """科技日报。国家队之外，商业航天的发射报道主要靠它。"""
-    try:
-        page = get_text(STDAILY_LIST)
-    except Exception as e:  # noqa: BLE001
-        print(f"科技日报抓取失败：{e}", file=sys.stderr)
-        return []
-
     out: list[dict] = []
-    for href, title, date in STDAILY_ITEM_RE.findall(page):
-        title = html_mod.unescape(re.sub(r"<[^>]+>", "", title)).strip()
-        if not title:
+    for url in STDAILY_PAGES:
+        try:
+            page = get_text(url)
+        except Exception as e:  # noqa: BLE001
+            print(f"科技日报抓取失败 {url}：{e}", file=sys.stderr)
             continue
-        out.append(
-            {
-                "title": title,
-                "url": urllib.parse.urljoin(STDAILY_LIST, href),
-                "source": "科技日报",
-                "date": date,
-            }
-        )
+        for href, title, date in STDAILY_ITEM_RE.findall(page):
+            title = html_mod.unescape(re.sub(r"<[^>]+>", "", title)).strip()
+            if not title:
+                continue
+            out.append(
+                {
+                    "title": title,
+                    "url": urllib.parse.urljoin(url, href),
+                    "source": "科技日报",
+                    "date": date,
+                }
+            )
     return out
 
 
@@ -885,6 +896,21 @@ def main() -> int:
     if total == 0:
         print("解析结果为空，放弃更新", file=sys.stderr)
         return 1
+
+    # 已发射但一条报道都没有的，是很可能的漏报：在日志里点名，别让它悄悄过去
+    gaps = [
+        r["mission"]
+        for sec in data["sections"]
+        for r in sec["rows"]
+        if r.get("state") == "done"
+        and not ((r.get("detail") or {}).get("news"))
+    ]
+    if gaps:
+        print(
+            "⚠ 已发射但没有报道，建议在 launch-notes.json 手工补："
+            + "、".join(gaps),
+            file=sys.stderr,
+        )
 
     out = HEADER + json.dumps(data, ensure_ascii=False, indent=2) + ";\n"
 
