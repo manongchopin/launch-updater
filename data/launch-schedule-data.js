@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-04T02:13:27.000Z",
+  "fetchedAt": "2026-12-04T04:06:31.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -102,6 +102,20 @@ window.LAUNCH_SCHEDULE = {
           },
           "state": "upcoming",
           "confirmed": true
+        },
+        {
+          "id": "遥感四十八号",
+          "ts": "2026-12-11T11:00:00+08:00",
+          "dateText": "12-11~15",
+          "timeText": "11:00",
+          "mission": "遥感四十八号",
+          "rocket": "长征四号丙",
+          "orbit": "太阳同步轨道",
+          "site": "太原",
+          "basis": "航警推算",
+          "level": "mid",
+          "state": "upcoming",
+          "confirmed": true
         }
       ]
     },
@@ -111,44 +125,6 @@ window.LAUNCH_SCHEDULE = {
       "sub": "日期或时刻待确认",
       "note": "官方只给出日期或日期区间，时刻尚未确定；倒计时按最早可能时间估算。",
       "rows": [
-        {
-          "id": "遥感四十九号02A-C",
-          "ts": "2026-12-06T00:00:00+08:00",
-          "dateText": "12-06",
-          "timeText": "",
-          "mission": "遥感四十九号02A-C",
-          "rocket": "长征二号丁",
-          "orbit": "近地轨道",
-          "site": "西昌",
-          "basis": "待定",
-          "level": "low",
-          "detail": {
-            "news": [
-              {
-                "title": "长二丁火箭成功发射遥感四十九号01组卫星",
-                "url": "https://mp.weixin.qq.com/s/iC6bFXZK0v6Wq9eb4wytFQ",
-                "source": "科技日报"
-              }
-            ],
-            "summary": "遥感四十九号01组卫星主要用于科学试验、国土资源普查、农产品估产和防灾减灾等领域（新华社口径）。此次发射是长征系列运载火箭的第 681 次飞行。"
-          },
-          "state": "upcoming",
-          "confirmed": true
-        },
-        {
-          "id": "千帆极轨?",
-          "ts": "2026-12-11T00:00:00+08:00",
-          "dateText": "12-11",
-          "timeText": "",
-          "mission": "千帆极轨?",
-          "rocket": "长征六号甲",
-          "orbit": "极地轨道",
-          "site": "太原",
-          "basis": "待定",
-          "level": "low",
-          "state": "upcoming",
-          "confirmed": true
-        },
         {
           "id": "星网低轨32A-I",
           "ts": "2026-12-21T00:00:00+08:00",
@@ -179,8 +155,8 @@ window.LAUNCH_SCHEDULE = {
         },
         {
           "id": "风云四号M",
-          "ts": "2026-12-26T00:00:00+08:00",
-          "dateText": "12-26",
+          "ts": "2026-12-24T00:00:00+08:00",
+          "dateText": "12-24",
           "timeText": "",
           "mission": "风云四号M",
           "rocket": "长征三号乙",
@@ -261,7 +237,7 @@ window.LAUNCH_SCHEDULE = {
           "basis": "航警推算",
           "level": "mid",
           "detail": {
-            "summary": "紫微科技研制的两艘小型飞船：迪迩六号（B300-L03，留轨版）与迪迩十一号（B300-F01，返回版）。两者计划由快舟十一号发射，运行在约 360 公里、倾角 41.5° 的近地轨道，发射总质量约 1400 千克。",
+            "summary": "快舟十一号遥十从酒泉发射，把迪迩六号、迪迩十一号组成的空间试验器组合体送入预定轨道。这是快舟十一号的第 8 次飞行；两器由紫微科技研制，分别承担留轨与返回任务。",
             "blocks": [
               {
                 "title": "任务信息",
@@ -280,10 +256,24 @@ window.LAUNCH_SCHEDULE = {
                   }
                 ]
               }
+            ],
+            "news": [
+              {
+                "title": "我国成功发射迪迩六号、迪迩十一号空间试验器组合体",
+                "url": "http://news.cnr.cn/native/gd/20261203/t20261203_527890563.shtml",
+                "source": "央视新闻",
+                "date": "2026-12-03"
+              },
+              {
+                "title": "我国成功发射迪迩六号、迪迩十一号空间试验器组合体",
+                "url": "http://www1.xinhuanet.com/tech/20261202/d99c918ffd514c799cd216250b94bea9/c.html",
+                "source": "新华网",
+                "date": "2026-12-02"
+              }
             ]
           },
           "state": "done",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "id": "天罡系统01组",
