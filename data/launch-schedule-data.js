@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-04T08:20:06.000Z",
+  "fetchedAt": "2026-12-04T09:42:19.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
