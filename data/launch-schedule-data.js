@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-03T22:13:21.000Z",
+  "fetchedAt": "2026-12-04T00:13:23.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -442,35 +442,6 @@ window.LAUNCH_SCHEDULE = {
                 ]
               }
             ]
-          },
-          "state": "done",
-          "confirmed": true
-        },
-        {
-          "id": "遥感四十九号01组",
-          "ts": "2026-11-26T17:38:00+08:00",
-          "dateText": "11-26",
-          "timeText": "17:38",
-          "mission": "遥感四十九号01组",
-          "rocket": "长征二号丁",
-          "orbit": "近地轨道",
-          "site": "西昌",
-          "basis": "航警推算",
-          "level": "mid",
-          "detail": {
-            "news": [
-              {
-                "title": "长二丁火箭成功发射遥感四十九号01组卫星",
-                "url": "https://mp.weixin.qq.com/s/iC6bFXZK0v6Wq9eb4wytFQ",
-                "source": "科技日报"
-              },
-              {
-                "title": "长二丁火箭成功发射遥感四十九号01...",
-                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4765681/content.html",
-                "source": "中国航天科技集团"
-              }
-            ],
-            "summary": "遥感四十九号01组卫星主要用于科学试验、国土资源普查、农产品估产和防灾减灾等领域（新华社口径）。此次发射是长征系列运载火箭的第 681 次飞行。"
           },
           "state": "done",
           "confirmed": true
