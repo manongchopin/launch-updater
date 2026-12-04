@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-04T04:06:31.000Z",
+  "fetchedAt": "2026-12-04T04:13:27.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -237,6 +237,20 @@ window.LAUNCH_SCHEDULE = {
           "basis": "航警推算",
           "level": "mid",
           "detail": {
+            "news": [
+              {
+                "title": "我国成功发射迪迩六号、迪迩十一号空间试验器组合体",
+                "url": "http://news.cnr.cn/native/gd/20261203/t20261203_527890563.shtml",
+                "source": "央视新闻",
+                "date": "2026-12-03"
+              },
+              {
+                "title": "我国成功发射迪迩六号、迪迩十一号空间试验器组合体",
+                "url": "http://www1.xinhuanet.com/tech/20261202/d99c918ffd514c799cd216250b94bea9/c.html",
+                "source": "新华网",
+                "date": "2026-12-02"
+              }
+            ],
             "summary": "快舟十一号遥十从酒泉发射，把迪迩六号、迪迩十一号组成的空间试验器组合体送入预定轨道。这是快舟十一号的第 8 次飞行；两器由紫微科技研制，分别承担留轨与返回任务。",
             "blocks": [
               {
@@ -255,20 +269,6 @@ window.LAUNCH_SCHEDULE = {
                     "v": "约 360 km · 倾角 41.5°"
                   }
                 ]
-              }
-            ],
-            "news": [
-              {
-                "title": "我国成功发射迪迩六号、迪迩十一号空间试验器组合体",
-                "url": "http://news.cnr.cn/native/gd/20261203/t20261203_527890563.shtml",
-                "source": "央视新闻",
-                "date": "2026-12-03"
-              },
-              {
-                "title": "我国成功发射迪迩六号、迪迩十一号空间试验器组合体",
-                "url": "http://www1.xinhuanet.com/tech/20261202/d99c918ffd514c799cd216250b94bea9/c.html",
-                "source": "新华网",
-                "date": "2026-12-02"
               }
             ]
           },
