@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-07T10:13:35.000Z",
+  "fetchedAt": "2026-12-07T12:13:36.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -76,10 +76,24 @@ window.LAUNCH_SCHEDULE = {
           "confirmed": true
         },
         {
+          "id": "遥感四十八号",
+          "ts": "2026-12-11T11:10:00+08:00",
+          "dateText": "12-11",
+          "timeText": "11:10",
+          "mission": "遥感四十八号",
+          "rocket": "长征四号丙",
+          "orbit": "极地轨道",
+          "site": "太原",
+          "basis": "航警推算",
+          "level": "mid",
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
           "id": "星网低轨31A-I",
-          "ts": "2026-12-10T16:00:00+08:00",
-          "dateText": "12-10~13",
-          "timeText": "16:00",
+          "ts": "2026-12-14T15:25:00+08:00",
+          "dateText": "12-14",
+          "timeText": "15:25",
           "mission": "星网低轨31A-I",
           "rocket": "长征十二号",
           "orbit": "近地轨道",
@@ -100,20 +114,6 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           },
-          "state": "upcoming",
-          "confirmed": true
-        },
-        {
-          "id": "遥感四十八号",
-          "ts": "2026-12-11T11:10:00+08:00",
-          "dateText": "12-11",
-          "timeText": "11:10",
-          "mission": "遥感四十八号",
-          "rocket": "长征四号丙",
-          "orbit": "极地轨道",
-          "site": "太原",
-          "basis": "航警推算",
-          "level": "mid",
           "state": "upcoming",
           "confirmed": true
         },
