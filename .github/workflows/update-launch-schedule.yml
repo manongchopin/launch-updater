@@ -29,38 +29,6 @@ jobs:
       - name: 语法检查
         run: node --check "$RUNNER_TEMP/launch-schedule-data.js"
 
-      - name: 配置 SSH
-        env:
-          ECS_HOST: ${{ secrets.ECS_HOST }}
-          ECS_SSH_KEY: ${{ secrets.ECS_SSH_KEY }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$ECS_SSH_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "$ECS_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
-          cat > ~/.ssh/config <<EOF
-          Host ecs
-            HostName $ECS_HOST
-            User root
-            IdentityFile ~/.ssh/id_ed25519
-            IdentitiesOnly yes
-            StrictHostKeyChecking accept-new
-          EOF
-          chmod 600 ~/.ssh/config
-
-      - name: 推送到服务器（原子替换）
-        run: |
-          scp "$RUNNER_TEMP/launch-schedule-data.js" ecs:/tmp/launch-schedule-data.js
-          ssh ecs 'bash -s' <<'REMOTE'
-          set -e
-          mv /tmp/launch-schedule-data.js /var/www/chopinfisher/world/launch-schedule-data.js
-          chown www-data:www-data /var/www/chopinfisher/world/launch-schedule-data.js
-          chmod 644 /var/www/chopinfisher/world/launch-schedule-data.js
-          REMOTE
-
-      - name: 核对线上文件
-        run: ssh ecs 'grep -m1 "fetchedAt" /var/www/chopinfisher/world/launch-schedule-data.js'
-
       - name: 留档提交
         # 一是留下改期历史，二是避免仓库 60 天无提交被 GitHub 停用定时任务
         run: |

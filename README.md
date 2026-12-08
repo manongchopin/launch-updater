@@ -1,7 +1,10 @@
 # 航天发射预告 · 数据更新器
 
-每 2 小时抓一次中国航天发射计划，生成 `launch-schedule-data.js`，通过 SSH 推送到
-`120.55.164.115:/var/www/chopinfisher/world/`。网站的 `launch-schedule.html` 读这个文件。
+每 2 小时抓一次中国航天发射计划，生成并提交 `data/launch-schedule-data.js`。
+服务器上的 cron 每 2 小时通过 GitHub API 拉取这个文件，写入
+`/var/www/chopinfisher/world/launch-schedule-data.js`。网站的 `launch-schedule.html` 读这个文件。
+
+抓取必须在境外（维基百科）；服务器只负责拉取，不再接受 GitHub 的 SSH 登录。
 
 ## 一次运行做四件事
 
@@ -68,11 +71,13 @@ data/launch-schedule-data.js                    每次生成的留档
 - `crew` / `timeline` / `blocks` 都可以不写；`blocks` 是任意「标题 + 键值列表」，按顺序渲染
 - 写了就会出现在灯箱里；没写的任务，灯箱只显示自动抓到的火箭、发射场、轨道和报道
 
-## 一次性配置（已完成，留档备查）
+## 数据如何到服务器
 
-1. 私有仓库 `launch-updater`
-2. 生成 ed25519 密钥，公钥加到 ECS 的 `/root/.ssh/authorized_keys`
-3. GitHub Secrets：`ECS_HOST`、`ECS_SSH_KEY`
+- GitHub Actions 只抓取并提交数据，不再 SSH 服务器
+- 仓库必须设为 **公开**，服务器才能无 token 通过 GitHub API 拉取
+- 服务器 cron：`/etc/cron.d/chopinfisher-launch`，每 2 小时第 17 分钟
+- 拉取脚本：`/opt/chopinfisher/launch/pull-launch.sh`
+- 日志：`/var/log/chopinfisher/launch.log`
 
 ## 维护注意
 
