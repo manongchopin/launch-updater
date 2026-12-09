@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-09T12:13:44.000Z",
+  "fetchedAt": "2026-12-09T14:13:27.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -130,26 +130,18 @@ window.LAUNCH_SCHEDULE = {
           "level": "mid",
           "state": "upcoming",
           "confirmed": true
-        }
-      ]
-    },
-    {
-      "key": "later",
-      "title": "稍后任务",
-      "sub": "日期或时刻待确认",
-      "note": "官方只给出日期或日期区间，时刻尚未确定；倒计时按最早可能时间估算。",
-      "rows": [
+        },
         {
           "id": "星网低轨32A-I",
-          "ts": "2026-12-21T00:00:00+08:00",
-          "dateText": "12-21",
-          "timeText": "",
+          "ts": "2026-12-21T08:00:00+08:00",
+          "dateText": "12-21~24",
+          "timeText": "08:00",
           "mission": "星网低轨32A-I",
           "rocket": "长征八号甲",
           "orbit": "近地轨道",
           "site": "海南商业航天发射场",
-          "basis": "待定",
-          "level": "low",
+          "basis": "航警推算",
+          "level": "mid",
           "detail": {
             "summary": "卫星互联网低轨星座的组网批次之一，由长征十二号在海南商业航天发射场发射，用于构建低轨宽带通信网络。此前的 29 组卫星于 2026-11-09 由同一型火箭、在同一发射场送入轨道。",
             "blocks": [
@@ -166,7 +158,15 @@ window.LAUNCH_SCHEDULE = {
           },
           "state": "upcoming",
           "confirmed": true
-        },
+        }
+      ]
+    },
+    {
+      "key": "later",
+      "title": "稍后任务",
+      "sub": "日期或时刻待确认",
+      "note": "官方只给出日期或日期区间，时刻尚未确定；倒计时按最早可能时间估算。",
+      "rows": [
         {
           "id": "风云四号M",
           "ts": "2026-12-24T00:00:00+08:00",
