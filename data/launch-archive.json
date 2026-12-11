@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T04:13:33.000Z",
+  "updatedAt": "2026-12-11T05:53:06.000Z",
   "rows": [
     {
       "id": "星网低轨31A-I",
@@ -44,6 +44,15 @@
       "level": "mid",
       "tag": null,
       "_near": true,
+      "detail": {
+        "news": [
+          {
+            "title": "长四乙火箭成功发射高分七号02星",
+            "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4780021/content.html",
+            "source": "中国航天科技集团"
+          }
+        ]
+      },
       "state": "upcoming",
       "confirmed": true
     },

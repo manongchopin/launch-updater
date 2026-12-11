@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-11T04:13:33.000Z",
+  "fetchedAt": "2026-12-11T05:53:06.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -100,6 +100,15 @@ window.LAUNCH_SCHEDULE = {
           "site": "海上平台",
           "basis": "航警推算",
           "level": "mid",
+          "detail": {
+            "news": [
+              {
+                "title": "长四乙火箭成功发射高分七号02星",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4780021/content.html",
+                "source": "中国航天科技集团"
+              }
+            ]
+          },
           "state": "upcoming",
           "confirmed": true
         },
