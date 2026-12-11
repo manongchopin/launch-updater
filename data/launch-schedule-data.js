@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-11T22:13:55.000Z",
+  "fetchedAt": "2026-12-11T23:29:30.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -217,28 +217,6 @@ window.LAUNCH_SCHEDULE = {
           },
           "state": "upcoming",
           "confirmed": true
-        }
-      ]
-    },
-    {
-      "key": "done",
-      "title": "已发射",
-      "sub": "保留 7 天",
-      "note": "发射后保留七天，期间会持续补充官方报道。",
-      "rows": [
-        {
-          "id": "遥感五十三号04-06 遥感五十六号16-18",
-          "ts": "2026-12-10T07:27:00+08:00",
-          "dateText": "12-10",
-          "timeText": "07:27",
-          "mission": "遥感五十三号04-06 遥感五十六号16-18",
-          "rocket": "长征四号乙",
-          "orbit": "近地轨道",
-          "site": "酒泉",
-          "basis": "航警推算",
-          "level": "mid",
-          "state": "done",
-          "confirmed": false
         }
       ]
     }
