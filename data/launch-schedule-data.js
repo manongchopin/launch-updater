@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-11T12:13:31.000Z",
+  "fetchedAt": "2026-12-11T14:13:49.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -102,6 +102,12 @@ window.LAUNCH_SCHEDULE = {
           "level": "mid",
           "detail": {
             "news": [
+              {
+                "title": "太空“3D相机”上新！高分七号02星如何更好地拍出立体影像？",
+                "url": "https://www.stdaily.com/web/gdxw/2026-12/11/content_628740.html",
+                "source": "科技日报",
+                "date": "2026-12-11"
+              },
               {
                 "title": "长四乙火箭成功发射高分七号02星",
                 "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4780021/content.html",
