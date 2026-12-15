@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-15T08:13:37.000Z",
+  "fetchedAt": "2026-12-15T10:13:31.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -201,6 +201,34 @@ window.LAUNCH_SCHEDULE = {
           "timeText": "",
           "mission": "星网低轨33A-I",
           "rocket": "长征十二号",
+          "orbit": "近地轨道",
+          "site": "海南商业航天发射场",
+          "basis": "待定",
+          "level": "low",
+          "detail": {
+            "summary": "卫星互联网低轨星座的组网批次之一，由长征十二号在海南商业航天发射场发射，用于构建低轨宽带通信网络。此前的 29 组卫星于 2026-11-09 由同一型火箭、在同一发射场送入轨道。",
+            "blocks": [
+              {
+                "title": "此前批次",
+                "items": [
+                  {
+                    "k": "低轨 29 组",
+                    "v": "2026-11-09 04:24 · 长征十二号 · 海南商业航天发射场"
+                  }
+                ]
+              }
+            ]
+          },
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
+          "id": "星网低轨34A-I",
+          "ts": "2027-01-20T00:00:00+08:00",
+          "dateText": "01-20",
+          "timeText": "",
+          "mission": "星网低轨34A-I",
+          "rocket": "长征八号甲",
           "orbit": "近地轨道",
           "site": "海南商业航天发射场",
           "basis": "待定",
