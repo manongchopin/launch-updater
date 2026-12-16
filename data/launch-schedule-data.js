@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-16T00:16:31.000Z",
+  "fetchedAt": "2026-12-16T02:13:44.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -61,35 +61,6 @@ window.LAUNCH_SCHEDULE = {
       "sub": "时刻已定 · 北京时间",
       "note": "时刻由航行通告反推，可能在临射前微调；实际发射以官方公告为准。点击任意一行查看详情。",
       "rows": [
-        {
-          "id": "2星",
-          "ts": "2026-12-16T11:22:00+08:00",
-          "dateText": "12-16",
-          "timeText": "11:22",
-          "mission": "2星",
-          "rocket": "力箭一号",
-          "orbit": "近地轨道",
-          "site": "海上平台",
-          "basis": "航警推算",
-          "level": "mid",
-          "detail": {
-            "news": [
-              {
-                "title": "太空“3D相机”上新！高分七号02星如何更好地拍出立体影像？",
-                "url": "https://www.stdaily.com/web/gdxw/2026-12/11/content_628740.html",
-                "source": "科技日报",
-                "date": "2026-12-11"
-              },
-              {
-                "title": "长四乙火箭成功发射高分七号02星",
-                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4780021/content.html",
-                "source": "中国航天科技集团"
-              }
-            ]
-          },
-          "state": "upcoming",
-          "confirmed": true
-        },
         {
           "id": "遥感五十号05",
           "ts": "2026-12-19T01:12:00+08:00",
