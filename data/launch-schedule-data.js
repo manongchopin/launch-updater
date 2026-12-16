@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-16T10:13:26.000Z",
+  "fetchedAt": "2026-12-16T12:13:28.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -166,6 +166,21 @@ window.LAUNCH_SCHEDULE = {
           "detail": {
             "summary": "遥感四十九号01组卫星主要用于科学试验、国土资源普查、农产品估产和防灾减灾等领域（新华社口径）。此次发射是长征系列运载火箭的第 681 次飞行。"
           },
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
+          "id": "微厘空间03A-J首飞",
+          "ts": "2026-12-27T00:00:00+08:00",
+          "dateText": "12-27",
+          "timeText": "",
+          "mission": "微厘空间03A-J首飞",
+          "rocket": "捷龙三号长征十二号海",
+          "orbit": "近地轨道",
+          "site": "黄海 · 海阳近海",
+          "basis": "待定",
+          "level": "low",
+          "tag": "首飞",
           "state": "upcoming",
           "confirmed": true
         },
