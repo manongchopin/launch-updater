@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-16T08:13:25.000Z",
+  "fetchedAt": "2026-12-16T10:13:26.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -120,6 +120,29 @@ window.LAUNCH_SCHEDULE = {
           },
           "state": "upcoming",
           "confirmed": true
+        },
+        {
+          "id": "遥感五十六号 x 6",
+          "ts": "2026-12-26T19:00:00+08:00",
+          "dateText": "12-26~31",
+          "timeText": "19:00",
+          "mission": "遥感五十六号 x 6",
+          "rocket": "长征四号乙",
+          "orbit": "近地轨道",
+          "site": "酒泉",
+          "basis": "航警推算",
+          "level": "mid",
+          "detail": {
+            "news": [
+              {
+                "title": "长四乙火箭成功发射高分七号02星",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4780021/content.html",
+                "source": "中国航天科技集团"
+              }
+            ]
+          },
+          "state": "upcoming",
+          "confirmed": true
         }
       ]
     },
@@ -130,37 +153,18 @@ window.LAUNCH_SCHEDULE = {
       "note": "官方只给出日期或日期区间，时刻尚未确定；倒计时按最早可能时间估算。",
       "rows": [
         {
-          "id": "风云四号M",
+          "id": "遥感四十九号02A-C",
           "ts": "2026-12-24T00:00:00+08:00",
           "dateText": "12-24",
           "timeText": "",
-          "mission": "风云四号M",
-          "rocket": "长征三号乙",
-          "orbit": "地球同步转移轨道",
+          "mission": "遥感四十九号02A-C",
+          "rocket": "长征二号丁",
+          "orbit": "近地轨道",
           "site": "西昌",
           "basis": "待定",
           "level": "low",
           "detail": {
-            "summary": "风云四号是中国第二代静止轨道气象卫星系列。M 星搭载微波探测载荷，用于全天候获取大气温度、湿度、风、云和降水等信息，弥补光学载荷受云层限制的不足。",
-            "blocks": [
-              {
-                "title": "任务信息",
-                "items": [
-                  {
-                    "k": "系列",
-                    "v": "风云四号 · 第二代静止轨道气象卫星"
-                  },
-                  {
-                    "k": "载荷定位",
-                    "v": "微波探测，可穿透云层"
-                  },
-                  {
-                    "k": "目标轨道",
-                    "v": "地球同步转移轨道"
-                  }
-                ]
-              }
-            ]
+            "summary": "遥感四十九号01组卫星主要用于科学试验、国土资源普查、农产品估产和防灾减灾等领域（新华社口径）。此次发射是长征系列运载火箭的第 681 次飞行。"
           },
           "state": "upcoming",
           "confirmed": true
