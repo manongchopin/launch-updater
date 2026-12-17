@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-17T08:13:31.000Z",
+  "fetchedAt": "2026-12-17T10:13:35.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -95,9 +95,9 @@ window.LAUNCH_SCHEDULE = {
         },
         {
           "id": "星网低轨32A-I",
-          "ts": "2026-12-21T08:00:00+08:00",
-          "dateText": "12-21~24",
-          "timeText": "08:00",
+          "ts": "2026-12-21T08:43:00+08:00",
+          "dateText": "12-21",
+          "timeText": "08:43",
           "mission": "星网低轨32A-I",
           "rocket": "长征八号甲",
           "orbit": "近地轨道",
@@ -118,6 +118,34 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           },
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
+          "id": "星睿十二号8星",
+          "ts": "2026-12-22T02:37:00+08:00",
+          "dateText": "12-22",
+          "timeText": "02:37",
+          "mission": "星睿十二号8星",
+          "rocket": "快舟十一号",
+          "orbit": "近地轨道",
+          "site": "酒泉",
+          "basis": "航警推算",
+          "level": "mid",
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
+          "id": "遥感五十一号01-03",
+          "ts": "2026-12-24T22:27:00+08:00",
+          "dateText": "12-24",
+          "timeText": "22:27",
+          "mission": "遥感五十一号01-03",
+          "rocket": "长征二号丙",
+          "orbit": "近地轨道",
+          "site": "西昌",
+          "basis": "航警推算",
+          "level": "mid",
           "state": "upcoming",
           "confirmed": true
         },
@@ -143,58 +171,18 @@ window.LAUNCH_SCHEDULE = {
           },
           "state": "upcoming",
           "confirmed": true
-        }
-      ]
-    },
-    {
-      "key": "later",
-      "title": "稍后任务",
-      "sub": "日期或时刻待确认",
-      "note": "官方只给出日期或日期区间，时刻尚未确定；倒计时按最早可能时间估算。",
-      "rows": [
-        {
-          "id": "遥感四十九号02A-C",
-          "ts": "2026-12-24T00:00:00+08:00",
-          "dateText": "12-24",
-          "timeText": "",
-          "mission": "遥感四十九号02A-C",
-          "rocket": "长征二号丁",
-          "orbit": "近地轨道",
-          "site": "西昌",
-          "basis": "待定",
-          "level": "low",
-          "detail": {
-            "summary": "遥感四十九号01组卫星主要用于科学试验、国土资源普查、农产品估产和防灾减灾等领域（新华社口径）。此次发射是长征系列运载火箭的第 681 次飞行。"
-          },
-          "state": "upcoming",
-          "confirmed": true
-        },
-        {
-          "id": "微厘空间03A-J首飞",
-          "ts": "2026-12-27T00:00:00+08:00",
-          "dateText": "12-27",
-          "timeText": "",
-          "mission": "微厘空间03A-J首飞",
-          "rocket": "捷龙三号长征十二号海",
-          "orbit": "近地轨道",
-          "site": "黄海 · 海阳近海",
-          "basis": "待定",
-          "level": "low",
-          "tag": "首飞",
-          "state": "upcoming",
-          "confirmed": true
         },
         {
           "id": "星网低轨33A-I",
-          "ts": "2026-12-29T00:00:00+08:00",
-          "dateText": "12-29",
-          "timeText": "",
+          "ts": "2026-12-29T05:00:00+08:00",
+          "dateText": "12-29~31",
+          "timeText": "05:00",
           "mission": "星网低轨33A-I",
           "rocket": "长征十二号",
           "orbit": "近地轨道",
           "site": "海南商业航天发射场",
-          "basis": "待定",
-          "level": "low",
+          "basis": "航警推算",
+          "level": "mid",
           "detail": {
             "news": [
               {
@@ -218,13 +206,36 @@ window.LAUNCH_SCHEDULE = {
           },
           "state": "upcoming",
           "confirmed": true
+        }
+      ]
+    },
+    {
+      "key": "later",
+      "title": "稍后任务",
+      "sub": "日期或时刻待确认",
+      "note": "官方只给出日期或日期区间，时刻尚未确定；倒计时按最早可能时间估算。",
+      "rows": [
+        {
+          "id": "微厘空间03A-J首飞",
+          "ts": "2026-12-27T00:00:00+08:00",
+          "dateText": "12-27",
+          "timeText": "",
+          "mission": "微厘空间03A-J首飞",
+          "rocket": "捷龙三号长征十二号海",
+          "orbit": "近地轨道",
+          "site": "黄海 · 海阳近海",
+          "basis": "待定",
+          "level": "low",
+          "tag": "首飞",
+          "state": "upcoming",
+          "confirmed": true
         },
         {
-          "id": "星睿十二号千帆极轨18A-J",
+          "id": "千帆极轨18A-J",
           "ts": "2026-12-31T00:00:00+08:00",
           "dateText": "12-31",
           "timeText": "",
-          "mission": "星睿十二号千帆极轨18A-J",
+          "mission": "千帆极轨18A-J",
           "rocket": "朱雀二号Ｅ",
           "orbit": "太阳同步轨道极地轨道",
           "site": "酒泉",
