@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-17T00:16:50.000Z",
+  "fetchedAt": "2026-12-17T02:16:38.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -206,6 +206,13 @@ window.LAUNCH_SCHEDULE = {
                     "v": "2026-11-09 04:24 · 长征十二号 · 海南商业航天发射场"
                   }
                 ]
+              }
+            ],
+            "news": [
+              {
+                "title": "长十二火箭成功发射卫星互联网低轨3...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4782458/content.html",
+                "source": "中国航天科技集团"
               }
             ]
           },
