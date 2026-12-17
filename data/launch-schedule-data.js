@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-16T22:13:29.000Z",
+  "fetchedAt": "2026-12-17T00:04:02.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -209,6 +209,20 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           },
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
+          "id": "星睿十二号千帆极轨18A-J",
+          "ts": "2026-12-31T00:00:00+08:00",
+          "dateText": "12-31",
+          "timeText": "",
+          "mission": "星睿十二号千帆极轨18A-J",
+          "rocket": "朱雀二号Ｅ",
+          "orbit": "太阳同步轨道极地轨道",
+          "site": "酒泉",
+          "basis": "待定",
+          "level": "low",
           "state": "upcoming",
           "confirmed": true
         },
