@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-18T06:13:43.000Z",
+  "fetchedAt": "2026-12-18T08:13:36.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -230,13 +230,13 @@ window.LAUNCH_SCHEDULE = {
       "note": "官方只给出日期或日期区间，时刻尚未确定；倒计时按最早可能时间估算。",
       "rows": [
         {
-          "id": "千帆极轨18A-J",
-          "ts": "2026-12-31T00:00:00+08:00",
-          "dateText": "12-31",
+          "id": "云遥二号",
+          "ts": "2027-01-13T00:00:00+08:00",
+          "dateText": "01-13",
           "timeText": "",
-          "mission": "千帆极轨18A-J",
-          "rocket": "朱雀二号Ｅ",
-          "orbit": "太阳同步轨道极地轨道",
+          "mission": "云遥二号",
+          "rocket": "智神星一号",
+          "orbit": "太阳同步轨道",
           "site": "酒泉",
           "basis": "待定",
           "level": "low",
