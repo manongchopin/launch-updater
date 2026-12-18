@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T04:13:29.000Z",
+  "updatedAt": "2026-12-18T05:21:37.000Z",
   "rows": [
     {
       "id": "遥感五十号05",
@@ -123,6 +123,22 @@
       "confirmed": true
     },
     {
+      "id": "微厘空间03A-J",
+      "ts": "2026-12-27T09:00:00+08:00",
+      "dateText": "12-27~31",
+      "timeText": "09:00",
+      "mission": "微厘空间03A-J",
+      "rocket": "捷龙三号",
+      "orbit": "近地轨道",
+      "site": "黄海 · 海阳近海",
+      "basis": "航警推算",
+      "level": "mid",
+      "tag": null,
+      "_near": true,
+      "state": "upcoming",
+      "confirmed": true
+    },
+    {
       "id": "星网低轨33A-I",
       "ts": "2026-12-29T05:00:00+08:00",
       "dateText": "12-29~31",
@@ -156,22 +172,6 @@
           }
         ]
       },
-      "state": "upcoming",
-      "confirmed": true
-    },
-    {
-      "id": "微厘空间03A-J首飞",
-      "ts": "2026-12-27T00:00:00+08:00",
-      "dateText": "12-27",
-      "timeText": "",
-      "mission": "微厘空间03A-J首飞",
-      "rocket": "捷龙三号长征十二号海",
-      "orbit": "近地轨道",
-      "site": "黄海 · 海阳近海",
-      "basis": "待定",
-      "level": "low",
-      "tag": "首飞",
-      "_near": false,
       "state": "upcoming",
       "confirmed": true
     },

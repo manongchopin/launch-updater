@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-18T04:13:29.000Z",
+  "fetchedAt": "2026-12-18T05:21:37.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -173,6 +173,20 @@ window.LAUNCH_SCHEDULE = {
           "confirmed": true
         },
         {
+          "id": "微厘空间03A-J",
+          "ts": "2026-12-27T09:00:00+08:00",
+          "dateText": "12-27~31",
+          "timeText": "09:00",
+          "mission": "微厘空间03A-J",
+          "rocket": "捷龙三号",
+          "orbit": "近地轨道",
+          "site": "黄海 · 海阳近海",
+          "basis": "航警推算",
+          "level": "mid",
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
           "id": "星网低轨33A-I",
           "ts": "2026-12-29T05:00:00+08:00",
           "dateText": "12-29~31",
@@ -215,21 +229,6 @@ window.LAUNCH_SCHEDULE = {
       "sub": "日期或时刻待确认",
       "note": "官方只给出日期或日期区间，时刻尚未确定；倒计时按最早可能时间估算。",
       "rows": [
-        {
-          "id": "微厘空间03A-J首飞",
-          "ts": "2026-12-27T00:00:00+08:00",
-          "dateText": "12-27",
-          "timeText": "",
-          "mission": "微厘空间03A-J首飞",
-          "rocket": "捷龙三号长征十二号海",
-          "orbit": "近地轨道",
-          "site": "黄海 · 海阳近海",
-          "basis": "待定",
-          "level": "low",
-          "tag": "首飞",
-          "state": "upcoming",
-          "confirmed": true
-        },
         {
           "id": "千帆极轨18A-J",
           "ts": "2026-12-31T00:00:00+08:00",
