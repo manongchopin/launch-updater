@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-19T10:13:34.000Z",
+  "fetchedAt": "2026-12-19T12:04:12.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -119,9 +119,9 @@ window.LAUNCH_SCHEDULE = {
         },
         {
           "id": "遥感五十六号 x 6",
-          "ts": "2026-12-26T19:00:00+08:00",
-          "dateText": "12-26~31",
-          "timeText": "19:00",
+          "ts": "2026-12-26T19:40:00+08:00",
+          "dateText": "12-26",
+          "timeText": "19:40",
           "mission": "遥感五十六号 x 6",
           "rocket": "长征四号乙",
           "orbit": "近地轨道",
