@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-19T02:13:34.000Z",
+  "fetchedAt": "2026-12-19T04:13:37.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -259,6 +259,20 @@ window.LAUNCH_SCHEDULE = {
           "basis": "航警推算",
           "level": "mid",
           "detail": {
+            "news": [
+              {
+                "title": "我国成功发射遥感五十号05星",
+                "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632739.html",
+                "source": "科技日报",
+                "date": "2026-12-19"
+              },
+              {
+                "title": "我国成功发射遥感五十号05星",
+                "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632731.html",
+                "source": "科技日报",
+                "date": "2026-12-19"
+              }
+            ],
             "summary": "遥感五十号属于中国遥感系列卫星。同系列 03 星于 2026-10-23 由长征六号改在太原发射时，官方说明其「主要用于国土普查、农作物估产和防灾减灾等领域」；本次发射的是 04 星。",
             "blocks": [
               {
@@ -273,20 +287,6 @@ window.LAUNCH_SCHEDULE = {
                     "v": "本次任务"
                   }
                 ]
-              }
-            ],
-            "news": [
-              {
-                "title": "我国成功发射遥感五十号05星",
-                "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632739.html",
-                "source": "科技日报",
-                "date": "2026-12-19"
-              },
-              {
-                "title": "我国成功发射遥感五十号05星",
-                "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632731.html",
-                "source": "科技日报",
-                "date": "2026-12-19"
               }
             ]
           },
