@@ -1034,22 +1034,38 @@ def _row_date(r: dict):
         return None
 
 
-def _find_row_by_date_rocket(rows: list[dict], d: dt.date, rocket: str):
-    """按日期（前后 1 天）+ 火箭型号找已有条目。"""
-    cands = []
+def _find_row_by_date_rocket(rows: list[dict], d: dt.date, rocket: str,
+                              mission: str | None = None,
+                              allow_date_unique: bool = True):
+    """找已有条目。
+
+    优先级：同日同火箭 → 前后 1 天同火箭 → 任务名相同/互相包含。
+    如果 allow_date_unique，最后允许「同一天只有一个候选」时按日期认
+    （维基的火箭名偶尔写错，官方表按日期修正）；LL2 不允许这种兜底，
+    否则会把相邻一天的另一型火箭发射错配。
+    """
+    exact, near = [], []
     for r in rows:
         rd = _row_date(r)
         if rd is None:
             continue
-        if abs((rd - d).days) <= 1:
-            cands.append(r)
-    if not cands:
-        return None
-    same = [r for r in cands if _same_rocket(r.get("rocket", ""), rocket)]
-    if same:
-        return same[0]
-    if len(cands) == 1:
-        return cands[0]
+        if rd == d:
+            exact.append(r)
+        elif abs((rd - d).days) == 1:
+            near.append(r)
+
+    for r in exact + near:
+        if _same_rocket(r.get("rocket", ""), rocket):
+            return r
+
+    if mission:
+        for r in exact + near:
+            rm = r.get("mission", "")
+            if rm == mission or (len(mission) >= 4 and (mission in rm or rm in mission)):
+                return r
+
+    if allow_date_unique and len(exact) == 1:
+        return exact[0]
     return None
 
 
@@ -1135,7 +1151,9 @@ def reconcile_ll2(rows: list[dict], ll2: list[dict], now, keep_days: int) -> Non
         status = l.get("status", "")
         mission_cn = l.get("mission") or ""
         unknown = ("未知" in mission_cn) or ("TBD" in mission_cn.upper())
-        row = _find_row_by_date_rocket(rows, d, l.get("rocket", ""))
+        row = _find_row_by_date_rocket(
+            rows, d, l.get("rocket", ""), mission_cn, allow_date_unique=False
+        )
 
         if row is not None:
             if l.get("success"):
@@ -1147,6 +1165,9 @@ def reconcile_ll2(rows: list[dict], ll2: list[dict], now, keep_days: int) -> Non
                 if not row.get("_casc_official") and not unknown:
                     row["mission"] = mission_cn
                     row["id"] = mission_cn
+                    row["rocket"] = l.get("rocket", "") or row.get("rocket", "")
+                    if not row.get("site"):
+                        row["site"] = l.get("site", "")
                 row["basis"] = "官方确认" if row.get("_casc_official") else "LL2 确认"
                 row["level"] = "high"
             elif status == "Go for Launch" and not row.get("timeText"):
