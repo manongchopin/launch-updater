@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-20T02:13:36.000Z",
+  "fetchedAt": "2026-12-21T02:13:29.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -61,34 +61,6 @@ window.LAUNCH_SCHEDULE = {
       "sub": "时刻已定 · 北京时间",
       "note": "时刻由航行通告反推，可能在临射前微调；实际发射以官方公告为准。点击任意一行查看详情。",
       "rows": [
-        {
-          "id": "星网低轨32A-I",
-          "ts": "2026-12-21T08:43:00+08:00",
-          "dateText": "12-21",
-          "timeText": "08:43",
-          "mission": "星网低轨32A-I",
-          "rocket": "长征八号甲",
-          "orbit": "近地轨道",
-          "site": "海南商业航天发射场",
-          "basis": "航警推算",
-          "level": "mid",
-          "detail": {
-            "summary": "卫星互联网低轨星座的组网批次之一，由长征十二号在海南商业航天发射场发射，用于构建低轨宽带通信网络。此前的 29 组卫星于 2026-11-09 由同一型火箭、在同一发射场送入轨道。",
-            "blocks": [
-              {
-                "title": "此前批次",
-                "items": [
-                  {
-                    "k": "低轨 29 组",
-                    "v": "2026-11-09 04:24 · 长征十二号 · 海南商业航天发射场"
-                  }
-                ]
-              }
-            ]
-          },
-          "state": "upcoming",
-          "confirmed": true
-        },
         {
           "id": "星睿十二号8星",
           "ts": "2026-12-22T02:37:00+08:00",
@@ -262,15 +234,20 @@ window.LAUNCH_SCHEDULE = {
             "news": [
               {
                 "title": "我国成功发射遥感五十号05星",
-                "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632731.html",
+                "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632739.html",
                 "source": "科技日报",
                 "date": "2026-12-19"
               },
               {
                 "title": "我国成功发射遥感五十号05星",
-                "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632739.html",
+                "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632731.html",
                 "source": "科技日报",
                 "date": "2026-12-19"
+              },
+              {
+                "title": "长六改火箭成功发射遥感五十号05星",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4785563/content.html",
+                "source": "中国航天科技集团"
               }
             ],
             "summary": "遥感五十号属于中国遥感系列卫星。同系列 03 星于 2026-10-23 由长征六号改在太原发射时，官方说明其「主要用于国土普查、农作物估产和防灾减灾等领域」；本次发射的是 04 星。",
