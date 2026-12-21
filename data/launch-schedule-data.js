@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-21T06:14:00.000Z",
+  "fetchedAt": "2026-12-21T08:13:52.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -148,6 +148,12 @@ window.LAUNCH_SCHEDULE = {
           "detail": {
             "news": [
               {
+                "title": "我国成功发射卫星互联网低轨32组卫星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829720/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-21"
+              },
+              {
                 "title": "我国成功发射卫星互联网低轨31组卫星",
                 "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827680/content.html",
                 "source": "国家航天局",
@@ -222,6 +228,12 @@ window.LAUNCH_SCHEDULE = {
           "detail": {
             "news": [
               {
+                "title": "我国成功发射卫星互联网低轨32组卫星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829720/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-21"
+              },
+              {
                 "title": "我国成功发射卫星互联网低轨31组卫星",
                 "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827680/content.html",
                 "source": "国家航天局",
@@ -282,6 +294,12 @@ window.LAUNCH_SCHEDULE = {
           "detail": {
             "news": [
               {
+                "title": "我国成功发射卫星互联网低轨32组卫星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829720/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-21"
+              },
+              {
                 "title": "我国成功发射卫星互联网低轨31组卫星",
                 "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827680/content.html",
                 "source": "国家航天局",
@@ -333,6 +351,12 @@ window.LAUNCH_SCHEDULE = {
           "level": "high",
           "detail": {
             "news": [
+              {
+                "title": "我国成功发射遥感五十号05星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829760/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-19"
+              },
               {
                 "title": "我国成功发射遥感五十号05星",
                 "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632739.html",
@@ -389,6 +413,12 @@ window.LAUNCH_SCHEDULE = {
           "level": "high",
           "detail": {
             "news": [
+              {
+                "title": "我国成功发射卫星互联网低轨32组卫星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829720/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-21"
+              },
               {
                 "title": "我国成功发射卫星互联网低轨31组卫星",
                 "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827680/content.html",
