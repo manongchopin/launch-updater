@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-21T08:13:52.000Z",
+  "fetchedAt": "2026-12-21T10:13:36.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -98,11 +98,11 @@ window.LAUNCH_SCHEDULE = {
           "confirmed": true
         },
         {
-          "id": "遥感五十六号 x 6",
+          "id": "遥感五十六号16-21",
           "ts": "2026-12-26T19:40:00+08:00",
           "dateText": "12-26",
           "timeText": "19:40",
-          "mission": "遥感五十六号 x 6",
+          "mission": "遥感五十六号16-21",
           "rocket": "长征四号乙",
           "orbit": "近地轨道",
           "site": "酒泉",
@@ -111,9 +111,10 @@ window.LAUNCH_SCHEDULE = {
           "detail": {
             "news": [
               {
-                "title": "长四乙火箭成功发射高分七号02星",
-                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4780021/content.html",
-                "source": "中国航天科技集团"
+                "title": "我国成功发射遥感五十六号22-27星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10822520/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-10"
               }
             ]
           },
