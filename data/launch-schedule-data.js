@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-21T14:16:54.000Z",
+  "fetchedAt": "2026-12-21T15:17:43.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -288,6 +288,12 @@ window.LAUNCH_SCHEDULE = {
             "news": [
               {
                 "title": "我国成功发射遥感五十号05星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829760/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-19"
+              },
+              {
+                "title": "我国成功发射遥感五十号05星",
                 "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632739.html",
                 "source": "科技日报",
                 "date": "2026-12-19"
@@ -296,12 +302,6 @@ window.LAUNCH_SCHEDULE = {
                 "title": "我国成功发射遥感五十号05星",
                 "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632731.html",
                 "source": "科技日报",
-                "date": "2026-12-19"
-              },
-              {
-                "title": "我国成功发射遥感五十号05星",
-                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829760/content.html",
-                "source": "国家航天局",
                 "date": "2026-12-19"
               },
               {
@@ -469,6 +469,12 @@ window.LAUNCH_SCHEDULE = {
             "news": [
               {
                 "title": "我国成功发射遥感五十号05星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829760/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-19"
+              },
+              {
+                "title": "我国成功发射遥感五十号05星",
                 "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632739.html",
                 "source": "科技日报",
                 "date": "2026-12-19"
@@ -477,12 +483,6 @@ window.LAUNCH_SCHEDULE = {
                 "title": "我国成功发射遥感五十号05星",
                 "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632731.html",
                 "source": "科技日报",
-                "date": "2026-12-19"
-              },
-              {
-                "title": "我国成功发射遥感五十号05星",
-                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829760/content.html",
-                "source": "国家航天局",
                 "date": "2026-12-19"
               },
               {
