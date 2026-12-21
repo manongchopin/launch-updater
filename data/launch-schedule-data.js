@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-21T03:37:32.000Z",
+  "fetchedAt": "2026-12-21T04:16:49.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -160,6 +160,11 @@ window.LAUNCH_SCHEDULE = {
                 "date": "2026-08-17"
               },
               {
+                "title": "长八甲火箭成功发射卫星互联网低轨3...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4778555/content.html",
+                "source": "中国航天科技集团"
+              },
+              {
                 "title": "长十二火箭成功发射卫星互联网低轨3...",
                 "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4782458/content.html",
                 "source": "中国航天科技集团"
@@ -229,6 +234,11 @@ window.LAUNCH_SCHEDULE = {
                 "date": "2026-08-17"
               },
               {
+                "title": "长八甲火箭成功发射卫星互联网低轨3...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4778555/content.html",
+                "source": "中国航天科技集团"
+              },
+              {
                 "title": "长十二火箭成功发射卫星互联网低轨3...",
                 "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4782458/content.html",
                 "source": "中国航天科技集团"
@@ -266,8 +276,8 @@ window.LAUNCH_SCHEDULE = {
           "mission": "卫星互联网低轨32组卫星",
           "rocket": "长征八号甲",
           "orbit": "近地轨道",
-          "site": "酒泉",
-          "basis": "LL2 确认",
+          "site": "海南商业航天发射场",
+          "basis": "官方确认",
           "level": "high",
           "detail": {
             "news": [
@@ -282,6 +292,11 @@ window.LAUNCH_SCHEDULE = {
                 "url": "http://www.news.cn/tech/20260817/cc2ce11f20e64cd4a375a4ef3a85e8fa/c.html",
                 "source": "新华网",
                 "date": "2026-08-17"
+              },
+              {
+                "title": "长八甲火箭成功发射卫星互联网低轨3...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4778555/content.html",
+                "source": "中国航天科技集团"
               },
               {
                 "title": "长十二火箭成功发射卫星互联网低轨3...",
@@ -314,7 +329,7 @@ window.LAUNCH_SCHEDULE = {
           "rocket": "长征六号甲",
           "orbit": "高逆行轨道",
           "site": "太原",
-          "basis": "LL2 确认",
+          "basis": "官方确认",
           "level": "high",
           "detail": {
             "news": [
@@ -385,6 +400,11 @@ window.LAUNCH_SCHEDULE = {
                 "url": "http://www.news.cn/tech/20260817/cc2ce11f20e64cd4a375a4ef3a85e8fa/c.html",
                 "source": "新华网",
                 "date": "2026-08-17"
+              },
+              {
+                "title": "长八甲火箭成功发射卫星互联网低轨3...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4778555/content.html",
+                "source": "中国航天科技集团"
               },
               {
                 "title": "长十二火箭成功发射卫星互联网低轨3...",
