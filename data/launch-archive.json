@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T18:13:43.000Z",
+  "updatedAt": "2026-12-21T20:13:31.000Z",
   "rows": [
     {
       "id": "遥感五十一号01-03",
@@ -326,9 +326,9 @@
       "basis": "航警推算",
       "level": "mid",
       "tag": null,
-      "_near": true,
-      "state": "upcoming",
-      "confirmed": true
+      "_near": false,
+      "state": "done",
+      "confirmed": false
     },
     {
       "id": "卫星互联网低轨32组卫星",
@@ -517,6 +517,23 @@
           }
         ]
       },
+      "state": "done",
+      "confirmed": true
+    },
+    {
+      "id": "CentiSpace-1 Group 07-01 & 02",
+      "ts": "2026-12-22T02:37:00+08:00",
+      "dateText": "12-22",
+      "timeText": "02:37",
+      "mission": "CentiSpace-1 Group 07-01 & 02",
+      "rocket": "快舟一号甲",
+      "orbit": "",
+      "site": "酒泉",
+      "basis": "LL2 确认",
+      "level": "high",
+      "tag": null,
+      "_near": false,
+      "_verified": true,
       "state": "done",
       "confirmed": true
     }
