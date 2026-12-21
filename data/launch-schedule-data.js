@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-21T10:13:36.000Z",
+  "fetchedAt": "2026-12-21T12:13:57.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -267,6 +267,121 @@ window.LAUNCH_SCHEDULE = {
                     "v": "2026-11-09 04:24 · 长征十二号 · 海南商业航天发射场"
                   }
                 ]
+              }
+            ]
+          },
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
+          "id": "遥感五十号06",
+          "ts": "2027-01-21T00:00:00+08:00",
+          "dateText": "01-21",
+          "timeText": "",
+          "mission": "遥感五十号06",
+          "rocket": "长征六号甲",
+          "orbit": "高逆行轨道",
+          "site": "太原",
+          "basis": "待定",
+          "level": "low",
+          "detail": {
+            "summary": "遥感五十号属于中国遥感系列卫星。同系列 03 星于 2026-10-23 由长征六号改在太原发射时，官方说明其「主要用于国土普查、农作物估产和防灾减灾等领域」；本次发射的是 04 星。",
+            "blocks": [
+              {
+                "title": "遥感五十号系列",
+                "items": [
+                  {
+                    "k": "03 星",
+                    "v": "2026-10-23 · 太原 · 长征六号改 · 成功"
+                  },
+                  {
+                    "k": "04 星",
+                    "v": "本次任务"
+                  }
+                ]
+              }
+            ],
+            "news": [
+              {
+                "title": "我国成功发射遥感五十号05星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829760/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-19"
+              },
+              {
+                "title": "我国成功发射遥感五十号05星",
+                "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632739.html",
+                "source": "科技日报",
+                "date": "2026-12-19"
+              },
+              {
+                "title": "我国成功发射遥感五十号05星",
+                "url": "https://www.stdaily.com/web/gdxw/2026-12/19/content_632731.html",
+                "source": "科技日报",
+                "date": "2026-12-19"
+              },
+              {
+                "title": "长六改火箭成功发射遥感五十号05星",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4785563/content.html",
+                "source": "中国航天科技集团"
+              },
+              {
+                "title": "长六改火箭成功发射遥感五十号05星",
+                "url": "https://mp.weixin.qq.com/s/_mc1cU0JVJwY_SXDpj8-Ig",
+                "source": "科技日报"
+              }
+            ]
+          },
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
+          "id": "星网低轨35A-I",
+          "ts": "2027-01-24T00:00:00+08:00",
+          "dateText": "01-24",
+          "timeText": "",
+          "mission": "星网低轨35A-I",
+          "rocket": "长征十二号",
+          "orbit": "近地轨道",
+          "site": "海南商业航天发射场",
+          "basis": "待定",
+          "level": "low",
+          "detail": {
+            "summary": "卫星互联网低轨星座的组网批次之一，由长征十二号在海南商业航天发射场发射，用于构建低轨宽带通信网络。此前的 29 组卫星于 2026-11-09 由同一型火箭、在同一发射场送入轨道。",
+            "blocks": [
+              {
+                "title": "此前批次",
+                "items": [
+                  {
+                    "k": "低轨 29 组",
+                    "v": "2026-11-09 04:24 · 长征十二号 · 海南商业航天发射场"
+                  }
+                ]
+              }
+            ],
+            "news": [
+              {
+                "title": "我国成功发射卫星互联网低轨32组卫星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829720/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-21"
+              },
+              {
+                "title": "我国成功发射卫星互联网低轨31组卫星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827680/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-16"
+              },
+              {
+                "title": "我国成功发射卫星互联网低轨24组卫星（组图）",
+                "url": "http://www.news.cn/tech/20260817/cc2ce11f20e64cd4a375a4ef3a85e8fa/c.html",
+                "source": "新华网",
+                "date": "2026-08-17"
+              },
+              {
+                "title": "长八甲火箭成功发射卫星互联网低轨3...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4778555/content.html",
+                "source": "中国航天科技集团"
               }
             ]
           },
