@@ -55,6 +55,8 @@ STDAILY_PAGES = (
     "https://www.stdaily.com/web/rdxw/node_327_3.html",
     "https://www.stdaily.com/web/rdxw/node_327_4.html",
 )
+CASC_SEQ_URL = "https://www.spacechina.com/n25/n142/n152/n657792/c3556658/content.html"
+LL2_URL = "https://ll.thespacedevs.com/2.3.0/launches/"
 UA = "chopinfisher-launch-schedule/1.0 (https://chopinfisher.com/; personal site)"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -84,6 +86,8 @@ SOURCES = [
     {"label": "交通运输部海事局 · 航行警告", "url": "https://www.msa.gov.cn/"},
     {"label": "国家航天局", "url": "https://www.cnsa.gov.cn/"},
     {"label": "中国航天科技集团", "url": "https://www.spacechina.com/"},
+    {"label": "中国航天科技集团 · 发射序号", "url": CASC_SEQ_URL},
+    {"label": "Launch Library 2", "url": "https://thespacedevs.com/llapi"},
     {"label": "新华网", "url": "http://www.news.cn/"},
     {"label": "科技日报", "url": "https://www.stdaily.com/"},
 ]
@@ -372,6 +376,281 @@ def parse(text: str, years: list[int], events: list[dict]) -> list[dict]:
                 }
             )
     return rows
+
+
+def history_section(text: str) -> str:
+    """取出「中国运载火箭历史发射任务」这一节。"""
+    m = re.search(r"^==\s*([^=\n]*历史发射任务[^=\n]*)\s*==\s*$", text, re.M)
+    if not m:
+        return ""
+    rest = text[m.end():]
+    m2 = re.search(r"^==[^=].*==\s*$", rest, re.M)
+    return rest[: m2.start()] if m2 else rest
+
+
+ISO_DATE_RE = re.compile(r"(\d{4})-(\d{1,2})-(\d{1,2})")
+
+
+def parse_history(text: str, days: int) -> list[dict]:
+    """从历史发射表里捞最近几天已发射的任务。
+
+    维基常在发射前后把任务从「未来表」移到「历史表」或直接撤行；
+    只盯未来表会漏掉发射后的记录。历史表的列顺序可能是
+    「序号 | 火箭 | 载荷 | 日期 | 轨道 | 地点 | 结果」，所以按日期所在列定位。
+    """
+    sec = history_section(text)
+    if not sec:
+        return []
+
+    today = dt.date.today()
+    cutoff = today - dt.timedelta(days=days)
+    rows: list[dict] = []
+    for _, cells in table_rows(sec):
+        if len(cells) < 4:
+            continue
+        cells = [strip_markup(c) for c in cells]
+        di = next((i for i, c in enumerate(cells) if DATE_RE.search(c) or ISO_DATE_RE.search(c)), None)
+        if di is None:
+            continue
+        when = cells[di]
+
+        m = DATE_RE.search(when)
+        if m:
+            yy, mm, dd = m.group(1), m.group(2), m.group(3)
+        else:
+            m2 = ISO_DATE_RE.search(when)
+            if not m2:
+                continue
+            yy, mm, dd = m2.group(1), m2.group(2), m2.group(3)
+        if not mm or not dd:
+            continue
+        try:
+            d = dt.date(int(yy), int(mm), int(dd))
+        except ValueError:
+            continue
+        if d < cutoff or d > today + dt.timedelta(days=1):
+            continue
+
+        rocket = cells[di - 2] if di >= 2 else ""
+        mission_raw = cells[di - 1] if di >= 1 else ""
+        mission = norm_mission(mission_raw)
+        if mission in ("-", "—", ""):
+            continue
+        orbit = cells[di + 1] if di + 1 < len(cells) else ""
+        site = cells[di + 2] if di + 2 < len(cells) else ""
+        if "返回舱" in mission or "返回轨道" in orbit:
+            continue
+
+        t = TIME_RE.search(when)
+        hh = int(t.group(1)) if t else 0
+        mi = int(t.group(2)) if t else 0
+        time_text = f"{hh:02d}:{mi:02d}" if t else ""
+        if t and t.group(3):
+            time_text = f"{hh:02d}:{mi:02d}-{int(t.group(3)):02d}"
+
+        iso = f"{int(yy):04d}-{int(mm):02d}-{int(dd):02d}T{hh:02d}:{mi:02d}:00+08:00"
+        tag = None
+        if mission.startswith(CREW_PREFIX):
+            tag = "载人"
+        if "首飞" in mission or "首飞" in rocket:
+            tag = "首飞"
+        rows.append(
+            {
+                "id": mission,
+                "ts": iso,
+                "dateText": f"{int(mm):02d}-{int(dd):02d}",
+                "timeText": time_text,
+                "mission": mission,
+                "rocket": re.sub(r"[（(].*?[）)]", "", rocket).strip(),
+                "orbit": orbit,
+                "site": norm_site(site),
+                "basis": "官方确认",
+                "level": "high",
+                "tag": tag,
+                "_near": False,
+            }
+        )
+    return rows
+
+
+# ---------- 交叉验证源：CASC 官方表 + Launch Library 2 ----------
+
+CN_DIGITS = "零一二三四五六七八九"
+
+
+def cn_num(n: int) -> str:
+    if n < 10:
+        return CN_DIGITS[n]
+    if n < 20:
+        return "十" + ("" if n % 10 == 0 else CN_DIGITS[n % 10])
+    if n < 100:
+        t, o = divmod(n, 10)
+        return CN_DIGITS[t] + "十" + ("" if o == 0 else CN_DIGITS[o])
+    return str(n)
+
+
+def norm_rocket(name: str) -> str:
+    """统一火箭名：去掉「运载火箭」后缀，「长征六号改」等同「长征六号甲」。"""
+    n = (name or "").strip()
+    n = n.replace("运载火箭", "")
+    n = n.replace("长征六号改", "长征六号甲")
+    return n.strip()
+
+
+def _same_rocket(a: str, b: str) -> bool:
+    a = norm_rocket(a)
+    b = norm_rocket(b)
+    if not a or not b:
+        return False
+    return a == b or a in b or b in a
+
+
+def fetch_casc_seq() -> list[dict]:
+    """中国航天科技集团「发射序号」表（官方，带日期/载荷/场地，只有 CASC 火箭）。"""
+    try:
+        page = get_text(CASC_SEQ_URL)
+    except Exception as e:  # noqa: BLE001
+        print(f"CASC 发射序号表抓取失败：{e}", file=sys.stderr)
+        return []
+
+    rows: list[dict] = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
+        tds = [
+            html_mod.unescape(re.sub(r"<[^>]+>", "", x)).replace("\xa0", " ").strip()
+            for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+        ]
+        if len(tds) < 5 or not re.fullmatch(r"\d{3,4}", tds[0]):
+            continue
+        _, rocket, date_s, payload, site = tds[:5]
+        m = re.match(r"(\d{4})\.(\d{1,2})\.(\d{1,2})", date_s)
+        if not m:
+            continue
+        payload = payload.strip()
+        if payload in ("", "-", "—"):
+            continue
+        rows.append(
+            {
+                "date": dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3))),
+                "mission": payload,
+                "rocket": norm_rocket(rocket),
+                "site": norm_site(site),
+            }
+        )
+    return rows
+
+
+LL2_ROCKET = {
+    "Long March 1": "长征一号", "Long March 1D": "长征一号丁",
+    "Long March 2": "长征二号", "Long March 2C": "长征二号丙",
+    "Long March 2D": "长征二号丁", "Long March 2F": "长征二号F",
+    "Long March 3A": "长征三号甲", "Long March 3B": "长征三号乙",
+    "Long March 3B/E": "长征三号乙", "Long March 3C": "长征三号丙",
+    "Long March 4B": "长征四号乙", "Long March 4C": "长征四号丙",
+    "Long March 5": "长征五号", "Long March 5B": "长征五号乙",
+    "Long March 6": "长征六号", "Long March 6A": "长征六号甲",
+    "Long March 6C": "长征六号丙", "Long March 7": "长征七号",
+    "Long March 7A": "长征七号甲", "Long March 8": "长征八号",
+    "Long March 8A": "长征八号甲", "Long March 9": "长征九号",
+    "Long March 10": "长征十号", "Long March 10A": "长征十号甲",
+    "Long March 11": "长征十一号", "Long March 12": "长征十二号",
+    "Long March 12A": "长征十二号甲",
+    "Kuaizhou 1A": "快舟一号甲", "Kuaizhou 11": "快舟十一号",
+    "Kinetica 1": "力箭一号", "Smart Dragon 3": "捷龙三号",
+    "ZhuQue-2E": "朱雀二号改进型", "ZhuQue-3": "朱雀三号",
+    "Hyperbola-1": "双曲线一号", "Hyperbola-3": "双曲线三号",
+    "Gravity-1": "引力一号", "Gravity-2": "引力二号",
+    "Tianlong-2": "天龙二号", "Ceres-1": "谷神星一号",
+    "Ceres-1S": "谷神星一号海射型", "PALLAS-1": "智神星一号",
+}
+
+
+def translate_ll2_mission(name: str) -> str:
+    """把 LL2 的英文任务名尽量翻成我们页面用的中文名，翻不了就保留原文。"""
+    n = (name or "").strip()
+    m = re.match(r"SatNet LEO Group (\d+)", n, re.I)
+    if m:
+        return f"卫星互联网低轨{m.group(1)}组卫星"
+    m = re.match(r"Yaogan (\d+)-(\d+)(?:\s+to\s+(\d+))?", n, re.I)
+    if m:
+        base = f"遥感{cn_num(int(m.group(1)))}号{m.group(2)}"
+        if m.group(3):
+            base += f"-{m.group(3)}"
+        return base + "星"
+    m = re.match(r"Gaofen (\d+)-(\d+)", n, re.I)
+    if m:
+        return f"高分{cn_num(int(m.group(1)))}号{m.group(2)}星"
+    m = re.match(r"DEAR-(\d+)\s*&\s*DEAR-(\d+)", n, re.I)
+    if m:
+        return f"迪迩{cn_num(int(m.group(1)))}号、迪迩{cn_num(int(m.group(2)))}号"
+    m = re.match(r"Tiangang Group (\d+)", n, re.I)
+    if m:
+        return f"天罡系统{m.group(1)}组"
+    if n.lower() in ("unknown payload",):
+        return "未知载荷"
+    return n
+
+
+def _ll2_site(pad: str, rocket_cn: str) -> str:
+    s = pad or ""
+    if "Jiuquan" in s:
+        return "酒泉"
+    if "Taiyuan" in s:
+        return "太原"
+    if "Xichang" in s:
+        return "西昌"
+    if "Haiyang" in s:
+        return "黄海 · 海阳近海"
+    if "Wenchang" in s:
+        if "长征十二" in rocket_cn or "长征八号甲" in rocket_cn:
+            return "海南商业航天发射场"
+        return "文昌"
+    return s
+
+
+def fetch_ll2() -> list[dict]:
+    """Launch Library 2（国际社区维护，UTC 时间 + 状态）。用作交叉验证与补漏。"""
+    now = dt.datetime.now(dt.timezone.utc)
+    start = (now - dt.timedelta(days=KEEP_DAYS + 2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    end = (now + dt.timedelta(days=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    url = (
+        f"{LL2_URL}?limit=60&search=China&net__gte={urllib.parse.quote(start)}"
+        f"&net__lte={urllib.parse.quote(end)}"
+    )
+    try:
+        data = json.loads(get_text(url))
+    except Exception as e:  # noqa: BLE001
+        print(f"LL2 抓取失败：{e}", file=sys.stderr)
+        return []
+
+    out: list[dict] = []
+    for r in data.get("results", []) or []:
+        net = r.get("net")
+        if not net:
+            continue
+        try:
+            net_dt = dt.datetime.fromisoformat(net.replace("Z", "+00:00"))
+        except Exception:  # noqa: BLE001
+            continue
+        cst = net_dt.astimezone(dt.timezone(dt.timedelta(hours=8)))
+        rocket_en = ((r.get("rocket") or {}).get("configuration") or {}).get("full_name") or ""
+        rocket_cn = LL2_ROCKET.get(rocket_en, rocket_en)
+        mission_en = ((r.get("mission") or {}).get("name")) or r.get("name") or ""
+        status = ((r.get("status") or {}).get("name")) or ""
+        pad = ((r.get("pad") or {}).get("location") or {}).get("name") or ""
+        out.append(
+            {
+                "ts": cst.isoformat(),
+                "dateText": cst.strftime("%m-%d"),
+                "timeText": cst.strftime("%H:%M"),
+                "mission": translate_ll2_mission(mission_en),
+                "rocket": rocket_cn,
+                "site": _ll2_site(pad, rocket_cn),
+                "status": status,
+                "success": "success" in status.lower(),
+                "raw_name": mission_en,
+            }
+        )
+    return out
 
 
 # ---------- 官方新闻 ----------
@@ -748,7 +1027,181 @@ def attach(row: dict, notes: list[dict], news: list[dict]) -> None:
         row["detail"] = detail
 
 
-def build(fresh, archived, notes, news, events, corrections):
+def _row_date(r: dict):
+    try:
+        return dt.date.fromisoformat((r.get("ts") or "")[:10])
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _find_row_by_date_rocket(rows: list[dict], d: dt.date, rocket: str):
+    """按日期（前后 1 天）+ 火箭型号找已有条目。"""
+    cands = []
+    for r in rows:
+        rd = _row_date(r)
+        if rd is None:
+            continue
+        if abs((rd - d).days) <= 1:
+            cands.append(r)
+    if not cands:
+        return None
+    same = [r for r in cands if _same_rocket(r.get("rocket", ""), rocket)]
+    if same:
+        return same[0]
+    if len(cands) == 1:
+        return cands[0]
+    return None
+
+
+def _find_ll2_for(ll2: list[dict], d: dt.date, rocket: str):
+    for l in ll2:
+        ld = _row_date(l)
+        if ld is None:
+            continue
+        if abs((ld - d).days) <= 1 and _same_rocket(l.get("rocket", ""), rocket):
+            return l
+    return None
+
+
+def _tag_for(mission: str, rocket: str):
+    tag = None
+    if mission.startswith(CREW_PREFIX):
+        tag = "载人"
+    if "首飞" in mission or "首飞" in rocket:
+        tag = "首飞"
+    return tag
+
+
+def reconcile_casc(rows: list[dict], casc: list[dict], ll2: list[dict], now, keep_days: int) -> None:
+    """用 CASC 官方发射序号表核对/补全已发射记录。
+
+    维基未来表里的载荷名常是猜测，官方表是实打实的发射记录：
+    日期、载荷、场地都按它改；时间从 LL2 借（官方表只有日期）。
+    """
+    cutoff = (now - dt.timedelta(days=keep_days + 2)).date()
+    for c in casc:
+        d = c["date"]
+        if d < cutoff or d > now.date() + dt.timedelta(days=1):
+            continue
+        l = _find_ll2_for(ll2, d, c["rocket"])
+        row = _find_row_by_date_rocket(rows, d, c["rocket"])
+        if row is not None:
+            row["mission"] = c["mission"]
+            row["id"] = c["mission"]
+            row["rocket"] = c["rocket"]
+            row["site"] = c["site"]
+            if not row.get("timeText") and (l and l.get("success")):
+                row["ts"] = l["ts"]
+                row["dateText"] = l["dateText"]
+                row["timeText"] = l["timeText"]
+            row["basis"] = "官方确认"
+            row["level"] = "high"
+            row["tag"] = _tag_for(c["mission"], c["rocket"])
+        else:
+            ts = f"{d.isoformat()}T00:00:00+08:00"
+            date_text = f"{d.month:02d}-{d.day:02d}"
+            time_text = ""
+            if l and l.get("success"):
+                ts = l["ts"]
+                date_text = l["dateText"]
+                time_text = l["timeText"]
+            row = {
+                "id": c["mission"],
+                "ts": ts,
+                "dateText": date_text,
+                "timeText": time_text,
+                "mission": c["mission"],
+                "rocket": c["rocket"],
+                "orbit": "",
+                "site": c["site"],
+                "basis": "官方确认",
+                "level": "high",
+                "tag": _tag_for(c["mission"], c["rocket"]),
+                "_near": False,
+            }
+            rows.append(row)
+        row["_casc_official"] = True
+        row["_verified"] = True
+
+
+def reconcile_ll2(rows: list[dict], ll2: list[dict], now, keep_days: int) -> None:
+    """用 LL2 交叉验证：已成功的补时间/状态、维基没有的补进来。"""
+    cutoff = (now - dt.timedelta(days=keep_days)).date()
+    horizon = now.date() + dt.timedelta(days=21)
+    for l in ll2:
+        d = _row_date(l)
+        if d is None:
+            continue
+        status = l.get("status", "")
+        mission_cn = l.get("mission") or ""
+        unknown = ("未知" in mission_cn) or ("TBD" in mission_cn.upper())
+        row = _find_row_by_date_rocket(rows, d, l.get("rocket", ""))
+
+        if row is not None:
+            if l.get("success"):
+                row["_verified"] = True
+                row["_near"] = False
+                row["ts"] = l["ts"]
+                row["dateText"] = l["dateText"]
+                row["timeText"] = l["timeText"]
+                if not row.get("_casc_official") and not unknown:
+                    row["mission"] = mission_cn
+                    row["id"] = mission_cn
+                row["basis"] = "官方确认" if row.get("_casc_official") else "LL2 确认"
+                row["level"] = "high"
+            elif status == "Go for Launch" and not row.get("timeText"):
+                row["ts"] = l["ts"]
+                row["dateText"] = l["dateText"]
+                row["timeText"] = l["timeText"]
+                if row.get("basis") in ("待定", "航警推算"):
+                    row["basis"] = "LL2"
+                    row["level"] = "low"
+        else:
+            if l.get("success"):
+                if d < cutoff:
+                    continue
+                rows.append(
+                    {
+                        "id": mission_cn,
+                        "ts": l["ts"],
+                        "dateText": l["dateText"],
+                        "timeText": l["timeText"],
+                        "mission": mission_cn,
+                        "rocket": l.get("rocket", ""),
+                        "orbit": "",
+                        "site": l.get("site", ""),
+                        "basis": "LL2 确认",
+                        "level": "high",
+                        "tag": _tag_for(mission_cn, l.get("rocket", "")),
+                        "_near": False,
+                        "_verified": True,
+                    }
+                )
+            elif (
+                status == "Go for Launch"
+                and not unknown
+                and now.date() <= d <= horizon
+                and l.get("rocket") in LL2_ROCKET.values()
+            ):
+                rows.append(
+                    {
+                        "id": mission_cn,
+                        "ts": l["ts"],
+                        "dateText": l["dateText"],
+                        "timeText": l["timeText"],
+                        "mission": mission_cn,
+                        "rocket": l.get("rocket", ""),
+                        "orbit": "",
+                        "site": l.get("site", ""),
+                        "basis": "LL2",
+                        "level": "low",
+                        "tag": _tag_for(mission_cn, l.get("rocket", "")),
+                        "_near": (d - now.date()).days <= 3,
+                    }
+                )
+
+
+def build(fresh, archived, notes, news, events, corrections, casc_rows=None, ll2_rows=None):
     now = dt.datetime.now(dt.timezone.utc)
     cutoff = (now - dt.timedelta(days=KEEP_DAYS)).date()
 
@@ -766,14 +1219,19 @@ def build(fresh, archived, notes, news, events, corrections):
     for src in archived:
         if src.get("mission") in fresh_names:
             continue
-        # 存档只用来保留「已经发射过」的任务。未来任务一律以维基为准，
-        # 否则维基撤掉（取消、改名、推迟到别的型号）的任务会一直挂在页面上。
+        # 存档里「已经过去」的任务继续保留；未来的任务以维基为准，
+        # 但留 12 小时宽限：维基常在发射前一刻撤行或改名，
+        # 这时候直接丢掉的话，发射后这条记录就永远补不回来了。
         try:
-            if dt.datetime.fromisoformat(src["ts"]) >= now:
+            if dt.datetime.fromisoformat(src["ts"]) >= now + dt.timedelta(hours=12):
                 continue
         except Exception:  # noqa: BLE001
             continue
         rows.append(dict(src))
+
+    # 用官方表和 LL2 对账（在人工校正之前，官方名优先）
+    reconcile_casc(rows, casc_rows or [], ll2_rows or [], now, KEEP_DAYS)
+    reconcile_ll2(rows, ll2_rows or [], now, KEEP_DAYS)
 
     # 先校正载荷名，再做报道匹配，否则校正后的关键词用不上
     apply_corrections(rows, corrections)
@@ -795,7 +1253,7 @@ def build(fresh, archived, notes, news, events, corrections):
         if r["state"] == "done":
             r["_near"] = False
             # 没有任何报道的「已发射」多半是推迟或改名了，不硬说已发射
-            r["confirmed"] = bool((r.get("detail") or {}).get("news"))
+            r["confirmed"] = bool((r.get("detail") or {}).get("news")) or bool(r.get("_verified"))
             if not r["confirmed"] and (now - ts_dt) > dt.timedelta(hours=48):
                 continue
         else:
@@ -895,6 +1353,13 @@ def main() -> int:
     this_year = dt.date.today().year
     events: list[dict] = []
     fresh = parse(wiki, [this_year, this_year + 1], events)
+    # 历史表里最近几天已发射的任务也捞回来；未来表里已经有的就不重复
+    hist = parse_history(wiki, KEEP_DAYS + 1)
+    seen = {r["mission"] for r in fresh}
+    for r in hist:
+        if r["mission"] not in seen:
+            fresh.append(r)
+            seen.add(r["mission"])
     if len(fresh) < 3:
         print(f"只解析到 {len(fresh)} 条，放弃更新", file=sys.stderr)
         return 1
@@ -903,8 +1368,13 @@ def main() -> int:
     corrections = load_corrections()
     news = fetch_news()
     archived = load_archive()
+    casc_rows = fetch_casc_seq()
+    ll2_rows = fetch_ll2()
+    print(f"交叉验证源：CASC {len(casc_rows)} 条，LL2 {len(ll2_rows)} 条", file=sys.stderr)
 
-    data, archive_rows, fetched = build(fresh, archived, notes, news, events, corrections)
+    data, archive_rows, fetched = build(
+        fresh, archived, notes, news, events, corrections, casc_rows, ll2_rows
+    )
     total = sum(len(s["rows"]) for s in data["sections"])
     if total == 0:
         print("解析结果为空，放弃更新", file=sys.stderr)
