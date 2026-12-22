@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-21T23:00:44.000Z",
+  "fetchedAt": "2026-12-22T00:16:45.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -522,64 +522,6 @@ window.LAUNCH_SCHEDULE = {
                   {
                     "k": "04 星",
                     "v": "本次任务"
-                  }
-                ]
-              }
-            ]
-          },
-          "state": "done",
-          "confirmed": true
-        },
-        {
-          "id": "卫星互联网低轨31组卫星",
-          "ts": "2026-12-14T15:25:00+08:00",
-          "dateText": "12-14",
-          "timeText": "15:25",
-          "mission": "卫星互联网低轨31组卫星",
-          "rocket": "长征十二号",
-          "orbit": "",
-          "site": "海南商业航天发射场",
-          "basis": "官方确认",
-          "level": "high",
-          "detail": {
-            "news": [
-              {
-                "title": "我国成功发射卫星互联网低轨32组卫星",
-                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10829720/content.html",
-                "source": "国家航天局",
-                "date": "2026-12-21"
-              },
-              {
-                "title": "我国成功发射卫星互联网低轨31组卫星",
-                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10827680/content.html",
-                "source": "国家航天局",
-                "date": "2026-12-16"
-              },
-              {
-                "title": "我国成功发射卫星互联网低轨24组卫星（组图）",
-                "url": "http://www.news.cn/tech/20260817/cc2ce11f20e64cd4a375a4ef3a85e8fa/c.html",
-                "source": "新华网",
-                "date": "2026-08-17"
-              },
-              {
-                "title": "长八甲火箭成功发射卫星互联网低轨3...",
-                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4778555/content.html",
-                "source": "中国航天科技集团"
-              },
-              {
-                "title": "长十二火箭成功发射卫星互联网低轨3...",
-                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4782458/content.html",
-                "source": "中国航天科技集团"
-              }
-            ],
-            "summary": "卫星互联网低轨星座的组网批次之一，由长征十二号在海南商业航天发射场发射，用于构建低轨宽带通信网络。此前的 29 组卫星于 2026-11-09 由同一型火箭、在同一发射场送入轨道。",
-            "blocks": [
-              {
-                "title": "此前批次",
-                "items": [
-                  {
-                    "k": "低轨 29 组",
-                    "v": "2026-11-09 04:24 · 长征十二号 · 海南商业航天发射场"
                   }
                 ]
               }
