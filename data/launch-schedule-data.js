@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-22T06:13:38.000Z",
+  "fetchedAt": "2026-12-22T06:43:49.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -158,6 +158,11 @@ window.LAUNCH_SCHEDULE = {
                 "source": "中国航天科技集团"
               },
               {
+                "title": "我国成功发射卫星互联网低轨32组卫星",
+                "url": "https://www.news.cn/photo/20261221/4c2423ae02124627b3383c92b3b0f137/c.html",
+                "source": "新华社"
+              },
+              {
                 "title": "长十二火箭成功发射卫星互联网低轨3...",
                 "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4782458/content.html",
                 "source": "中国航天科技集团"
@@ -236,6 +241,11 @@ window.LAUNCH_SCHEDULE = {
                 "title": "长八甲火箭成功发射卫星互联网低轨3...",
                 "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4778555/content.html",
                 "source": "中国航天科技集团"
+              },
+              {
+                "title": "我国成功发射卫星互联网低轨32组卫星",
+                "url": "https://www.news.cn/photo/20261221/4c2423ae02124627b3383c92b3b0f137/c.html",
+                "source": "新华社"
               },
               {
                 "title": "长十二火箭成功发射卫星互联网低轨3...",
@@ -356,6 +366,11 @@ window.LAUNCH_SCHEDULE = {
                 "title": "长八甲火箭成功发射卫星互联网低轨3...",
                 "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4778555/content.html",
                 "source": "中国航天科技集团"
+              },
+              {
+                "title": "我国成功发射卫星互联网低轨32组卫星",
+                "url": "https://www.news.cn/photo/20261221/4c2423ae02124627b3383c92b3b0f137/c.html",
+                "source": "新华社"
               }
             ],
             "summary": "卫星互联网低轨星座的组网批次之一，由长征十二号在海南商业航天发射场发射，用于构建低轨宽带通信网络。此前的 29 组卫星于 2026-11-09 由同一型火箭、在同一发射场送入轨道。",
@@ -445,6 +460,11 @@ window.LAUNCH_SCHEDULE = {
                 "title": "长八甲火箭成功发射卫星互联网低轨3...",
                 "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4778555/content.html",
                 "source": "中国航天科技集团"
+              },
+              {
+                "title": "我国成功发射卫星互联网低轨32组卫星",
+                "url": "https://www.news.cn/photo/20261221/4c2423ae02124627b3383c92b3b0f137/c.html",
+                "source": "新华社"
               },
               {
                 "title": "长十二火箭成功发射卫星互联网低轨3...",
