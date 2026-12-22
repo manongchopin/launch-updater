@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-22T04:13:33.000Z",
+  "fetchedAt": "2026-12-22T06:13:38.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -109,9 +109,9 @@ window.LAUNCH_SCHEDULE = {
         },
         {
           "id": "吉利07A-L",
-          "ts": "2026-12-27T09:00:00+08:00",
-          "dateText": "12-27~31",
-          "timeText": "09:00",
+          "ts": "2026-12-27T08:50:00+08:00",
+          "dateText": "12-27",
+          "timeText": "08:50",
           "mission": "吉利07A-L",
           "rocket": "捷龙三号",
           "orbit": "近地轨道",
