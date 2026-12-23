@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-23T18:16:55.000Z",
+  "fetchedAt": "2026-12-23T18:59:19.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -408,20 +408,6 @@ window.LAUNCH_SCHEDULE = {
       "sub": "保留 7 天",
       "note": "发射后保留七天，期间会持续补充官方报道。",
       "rows": [
-        {
-          "id": "星睿十二号8星",
-          "ts": "2026-12-22T02:37:00+08:00",
-          "dateText": "12-22",
-          "timeText": "02:37",
-          "mission": "星睿十二号8星",
-          "rocket": "快舟十一号",
-          "orbit": "近地轨道",
-          "site": "酒泉",
-          "basis": "航警推算",
-          "level": "mid",
-          "state": "done",
-          "confirmed": false
-        },
         {
           "id": "CentiSpace-1 Group 07-01 & 02",
           "ts": "2026-12-22T02:37:00+08:00",
