@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-23T08:13:44.000Z",
+  "fetchedAt": "2026-12-23T10:13:43.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -123,9 +123,9 @@ window.LAUNCH_SCHEDULE = {
         },
         {
           "id": "星网低轨33A-I",
-          "ts": "2026-12-29T05:00:00+08:00",
-          "dateText": "12-29~31",
-          "timeText": "05:00",
+          "ts": "2027-01-16T23:00:00+08:00",
+          "dateText": "01-16~20",
+          "timeText": "23:00",
           "mission": "星网低轨33A-I",
           "rocket": "长征十二号",
           "orbit": "近地轨道",
