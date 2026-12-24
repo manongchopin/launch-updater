@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-24T08:51:17.000Z",
+  "fetchedAt": "2026-12-24T10:13:33.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -400,6 +400,48 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           },
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
+          "id": "天舟十一号",
+          "ts": "2027-05-10T00:00:00+08:00",
+          "dateText": "05-10",
+          "timeText": "",
+          "mission": "天舟十一号",
+          "rocket": "长征七号",
+          "orbit": "近地轨道",
+          "site": "文昌",
+          "basis": "待定",
+          "level": "low",
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
+          "id": "神舟二十五号",
+          "ts": "2027-05-29T00:00:00+08:00",
+          "dateText": "05-29",
+          "timeText": "",
+          "mission": "神舟二十五号",
+          "rocket": "长征二号己",
+          "orbit": "近地轨道",
+          "site": "酒泉",
+          "basis": "待定",
+          "level": "low",
+          "state": "upcoming",
+          "confirmed": true
+        },
+        {
+          "id": "神舟二十六号",
+          "ts": "2027-11-30T00:00:00+08:00",
+          "dateText": "11-30",
+          "timeText": "",
+          "mission": "神舟二十六号",
+          "rocket": "长征二号己",
+          "orbit": "近地轨道",
+          "site": "酒泉",
+          "basis": "待定",
+          "level": "low",
           "state": "upcoming",
           "confirmed": true
         }
