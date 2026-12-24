@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-24T14:13:41.000Z",
+  "fetchedAt": "2026-12-24T16:13:33.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -69,20 +69,6 @@ window.LAUNCH_SCHEDULE = {
       "sub": "时刻已定 · 北京时间",
       "note": "时刻由航行通告反推，可能在临射前微调；实际发射以官方公告为准。点击任意一行查看详情。",
       "rows": [
-        {
-          "id": "遥感五十一号01-03",
-          "ts": "2026-12-24T22:27:00+08:00",
-          "dateText": "12-24",
-          "timeText": "22:27",
-          "mission": "遥感五十一号01-03",
-          "rocket": "长征二号丙",
-          "orbit": "近地轨道",
-          "site": "西昌",
-          "basis": "航警推算",
-          "level": "mid",
-          "state": "upcoming",
-          "confirmed": true
-        },
         {
           "id": "遥感五十六号16-21",
           "ts": "2026-12-26T19:40:00+08:00",
@@ -470,6 +456,20 @@ window.LAUNCH_SCHEDULE = {
       "sub": "保留 7 天",
       "note": "发射后保留七天，期间会持续补充官方报道。",
       "rows": [
+        {
+          "id": "遥感五十一号01-03星",
+          "ts": "2026-12-24T22:27:00+08:00",
+          "dateText": "12-24",
+          "timeText": "22:27",
+          "mission": "遥感五十一号01-03星",
+          "rocket": "长征二号丙",
+          "orbit": "近地轨道",
+          "site": "西昌",
+          "basis": "LL2 确认",
+          "level": "high",
+          "state": "done",
+          "confirmed": true
+        },
         {
           "id": "CentiSpace-1 Group 07-01 & 02",
           "ts": "2026-12-22T02:37:00+08:00",
