@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-26T02:13:40.000Z",
+  "fetchedAt": "2026-12-26T04:14:23.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -325,8 +325,8 @@ window.LAUNCH_SCHEDULE = {
         },
         {
           "id": "遥感四十九号02A-C",
-          "ts": "2027-01-21T00:00:00+08:00",
-          "dateText": "01-21",
+          "ts": "2027-01-27T00:00:00+08:00",
+          "dateText": "01-27",
           "timeText": "",
           "mission": "遥感四十九号02A-C",
           "rocket": "长征二号丁",
