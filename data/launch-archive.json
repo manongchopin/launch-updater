@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:16:27.000Z",
+  "updatedAt": "2026-12-26T13:00:48.000Z",
   "rows": [
     {
       "id": "吉利07A-L",
@@ -369,16 +369,16 @@
       "confirmed": true
     },
     {
-      "id": "遥感五十六号16-21",
+      "id": "遥感五十六号04-09星",
       "ts": "2026-12-26T19:40:00+08:00",
       "dateText": "12-26",
       "timeText": "19:40",
-      "mission": "遥感五十六号16-21",
+      "mission": "遥感五十六号04-09星",
       "rocket": "长征四号乙",
       "orbit": "近地轨道",
       "site": "酒泉",
-      "basis": "航警推算",
-      "level": "mid",
+      "basis": "LL2 确认",
+      "level": "high",
       "tag": null,
       "_near": false,
       "detail": {
@@ -392,7 +392,8 @@
         ]
       },
       "state": "done",
-      "confirmed": true
+      "confirmed": true,
+      "_verified": true
     },
     {
       "id": "遥感五十一号01-03星",
@@ -413,15 +414,15 @@
       "detail": {
         "news": [
           {
-            "title": "长二丙火箭成功发射遥感五十一号01-03星",
-            "url": "https://www.stdaily.com/web/gdxw/2026-12/25/content_635833.html",
-            "source": "科技日报",
-            "date": "2026-12-25"
-          },
-          {
             "title": "我国成功发射遥感五十一号01-03星",
             "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10830475/content.html",
             "source": "国家航天局",
+            "date": "2026-12-25"
+          },
+          {
+            "title": "长二丙火箭成功发射遥感五十一号01-03星",
+            "url": "https://www.stdaily.com/web/gdxw/2026-12/25/content_635833.html",
+            "source": "科技日报",
             "date": "2026-12-25"
           },
           {
