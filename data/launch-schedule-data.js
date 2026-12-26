@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-26T10:13:34.000Z",
+  "fetchedAt": "2026-12-26T12:16:27.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -69,30 +69,6 @@ window.LAUNCH_SCHEDULE = {
       "sub": "时刻已定 · 北京时间",
       "note": "时刻由航行通告反推，可能在临射前微调；实际发射以官方公告为准。点击任意一行查看详情。",
       "rows": [
-        {
-          "id": "遥感五十六号16-21",
-          "ts": "2026-12-26T19:40:00+08:00",
-          "dateText": "12-26",
-          "timeText": "19:40",
-          "mission": "遥感五十六号16-21",
-          "rocket": "长征四号乙",
-          "orbit": "近地轨道",
-          "site": "酒泉",
-          "basis": "航警推算",
-          "level": "mid",
-          "detail": {
-            "news": [
-              {
-                "title": "我国成功发射遥感五十六号22-27星",
-                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10822520/content.html",
-                "source": "国家航天局",
-                "date": "2026-12-10"
-              }
-            ]
-          },
-          "state": "upcoming",
-          "confirmed": true
-        },
         {
           "id": "吉利07A-L",
           "ts": "2026-12-27T08:50:00+08:00",
@@ -457,6 +433,30 @@ window.LAUNCH_SCHEDULE = {
       "note": "发射后保留七天，期间会持续补充官方报道。",
       "rows": [
         {
+          "id": "遥感五十六号16-21",
+          "ts": "2026-12-26T19:40:00+08:00",
+          "dateText": "12-26",
+          "timeText": "19:40",
+          "mission": "遥感五十六号16-21",
+          "rocket": "长征四号乙",
+          "orbit": "近地轨道",
+          "site": "酒泉",
+          "basis": "航警推算",
+          "level": "mid",
+          "detail": {
+            "news": [
+              {
+                "title": "我国成功发射遥感五十六号22-27星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10822520/content.html",
+                "source": "国家航天局",
+                "date": "2026-12-10"
+              }
+            ]
+          },
+          "state": "done",
+          "confirmed": true
+        },
+        {
           "id": "遥感五十一号01-03星",
           "ts": "2026-12-24T22:27:00+08:00",
           "dateText": "12-24",
@@ -472,15 +472,15 @@ window.LAUNCH_SCHEDULE = {
           "detail": {
             "news": [
               {
-                "title": "我国成功发射遥感五十一号01-03星",
-                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10830475/content.html",
-                "source": "国家航天局",
-                "date": "2026-12-25"
-              },
-              {
                 "title": "长二丙火箭成功发射遥感五十一号01-03星",
                 "url": "https://www.stdaily.com/web/gdxw/2026-12/25/content_635833.html",
                 "source": "科技日报",
+                "date": "2026-12-25"
+              },
+              {
+                "title": "我国成功发射遥感五十一号01-03星",
+                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10830475/content.html",
+                "source": "国家航天局",
                 "date": "2026-12-25"
               },
               {
