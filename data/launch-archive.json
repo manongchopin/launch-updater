@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T02:13:44.000Z",
+  "updatedAt": "2026-12-27T04:13:37.000Z",
   "rows": [
     {
       "id": "星网低轨33A-I",
@@ -367,7 +367,17 @@
       "_near": false,
       "state": "done",
       "confirmed": true,
-      "_verified": true
+      "_verified": true,
+      "detail": {
+        "news": [
+          {
+            "title": "捷龙三号火箭成功发射吉利星座07组卫星",
+            "url": "https://www.stdaily.com/web/gdxw/2026-12/27/content_636742.html",
+            "source": "科技日报",
+            "date": "2026-12-27"
+          }
+        ]
+      }
     },
     {
       "id": "遥感五十六号04-09星",
