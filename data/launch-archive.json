@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:14:00.000Z",
+  "updatedAt": "2026-12-27T02:13:44.000Z",
   "rows": [
     {
       "id": "星网低轨33A-I",
@@ -353,20 +353,21 @@
       "confirmed": true
     },
     {
-      "id": "吉利07A-L",
-      "ts": "2026-12-27T08:50:00+08:00",
+      "id": "Geely Constellation Group 07",
+      "ts": "2026-12-27T08:51:00+08:00",
       "dateText": "12-27",
-      "timeText": "08:50",
-      "mission": "吉利07A-L",
+      "timeText": "08:51",
+      "mission": "Geely Constellation Group 07",
       "rocket": "捷龙三号",
       "orbit": "近地轨道",
       "site": "黄海 · 海阳近海",
-      "basis": "航警推算",
-      "level": "mid",
+      "basis": "LL2 确认",
+      "level": "high",
       "tag": null,
-      "_near": true,
-      "state": "upcoming",
-      "confirmed": true
+      "_near": false,
+      "state": "done",
+      "confirmed": true,
+      "_verified": true
     },
     {
       "id": "遥感五十六号04-09星",

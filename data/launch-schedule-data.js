@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-27T00:14:00.000Z",
+  "fetchedAt": "2026-12-27T02:13:44.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -69,20 +69,6 @@ window.LAUNCH_SCHEDULE = {
       "sub": "时刻已定 · 北京时间",
       "note": "时刻由航行通告反推，可能在临射前微调；实际发射以官方公告为准。点击任意一行查看详情。",
       "rows": [
-        {
-          "id": "吉利07A-L",
-          "ts": "2026-12-27T08:50:00+08:00",
-          "dateText": "12-27",
-          "timeText": "08:50",
-          "mission": "吉利07A-L",
-          "rocket": "捷龙三号",
-          "orbit": "近地轨道",
-          "site": "黄海 · 海阳近海",
-          "basis": "航警推算",
-          "level": "mid",
-          "state": "upcoming",
-          "confirmed": true
-        },
         {
           "id": "星网低轨33A-I",
           "ts": "2027-01-16T23:00:00+08:00",
@@ -432,6 +418,20 @@ window.LAUNCH_SCHEDULE = {
       "sub": "保留 7 天",
       "note": "发射后保留七天，期间会持续补充官方报道。",
       "rows": [
+        {
+          "id": "Geely Constellation Group 07",
+          "ts": "2026-12-27T08:51:00+08:00",
+          "dateText": "12-27",
+          "timeText": "08:51",
+          "mission": "Geely Constellation Group 07",
+          "rocket": "捷龙三号",
+          "orbit": "近地轨道",
+          "site": "黄海 · 海阳近海",
+          "basis": "LL2 确认",
+          "level": "high",
+          "state": "done",
+          "confirmed": true
+        },
         {
           "id": "遥感五十六号04-09星",
           "ts": "2026-12-26T19:40:00+08:00",
