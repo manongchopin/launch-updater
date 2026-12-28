@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-28T10:13:42.000Z",
+  "fetchedAt": "2026-12-28T12:13:36.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -466,6 +466,11 @@ window.LAUNCH_SCHEDULE = {
                 "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10822520/content.html",
                 "source": "国家航天局",
                 "date": "2026-12-10"
+              },
+              {
+                "title": "长四乙火箭成功发射遥感五十六号04...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4793483/content.html",
+                "source": "中国航天科技集团"
               }
             ]
           },
