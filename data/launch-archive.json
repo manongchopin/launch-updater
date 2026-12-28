@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T06:30:21.000Z",
+  "updatedAt": "2026-12-28T08:13:33.000Z",
   "rows": [
     {
       "id": "星网低轨33A-I",
@@ -388,7 +388,7 @@
       "rocket": "长征四号乙",
       "orbit": "近地轨道",
       "site": "酒泉",
-      "basis": "LL2 确认",
+      "basis": "官方确认",
       "level": "high",
       "tag": null,
       "_near": false,
@@ -410,7 +410,8 @@
       },
       "state": "done",
       "confirmed": true,
-      "_verified": true
+      "_verified": true,
+      "_casc_official": true
     },
     {
       "id": "遥感五十一号01-03星",
@@ -421,7 +422,7 @@
       "rocket": "长征二号丙",
       "orbit": "近地轨道",
       "site": "西昌",
-      "basis": "LL2 确认",
+      "basis": "官方确认",
       "level": "high",
       "tag": null,
       "_near": false,
@@ -448,7 +449,8 @@
             "source": "科技日报"
           }
         ]
-      }
+      },
+      "_casc_official": true
     },
     {
       "id": "卫星互联网低轨32组卫星",

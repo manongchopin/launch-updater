@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-28T06:30:21.000Z",
+  "fetchedAt": "2026-12-28T08:13:33.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -451,7 +451,7 @@ window.LAUNCH_SCHEDULE = {
           "rocket": "长征四号乙",
           "orbit": "近地轨道",
           "site": "酒泉",
-          "basis": "LL2 确认",
+          "basis": "官方确认",
           "level": "high",
           "detail": {
             "news": [
@@ -481,7 +481,7 @@ window.LAUNCH_SCHEDULE = {
           "rocket": "长征二号丙",
           "orbit": "近地轨道",
           "site": "西昌",
-          "basis": "LL2 确认",
+          "basis": "官方确认",
           "level": "high",
           "state": "done",
           "confirmed": true,
