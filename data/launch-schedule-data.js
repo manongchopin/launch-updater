@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-29T02:57:47.000Z",
+  "fetchedAt": "2026-12-29T04:13:37.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -438,6 +438,11 @@ window.LAUNCH_SCHEDULE = {
                 "url": "https://www.stdaily.com/web/gdxw/2026-12/27/content_636742.html",
                 "source": "科技日报",
                 "date": "2026-12-27"
+              },
+              {
+                "title": "捷龙三号火箭成功发射吉利星座07组...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4793541/content.html",
+                "source": "中国航天科技集团"
               }
             ]
           }
