@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-29T22:13:33.000Z",
+  "fetchedAt": "2026-12-30T00:13:32.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -516,20 +516,6 @@ window.LAUNCH_SCHEDULE = {
               }
             ]
           }
-        },
-        {
-          "id": "CentiSpace-1 Group 07-01 & 02",
-          "ts": "2026-12-22T02:37:00+08:00",
-          "dateText": "12-22",
-          "timeText": "02:37",
-          "mission": "CentiSpace-1 Group 07-01 & 02",
-          "rocket": "快舟一号甲",
-          "orbit": "",
-          "site": "酒泉",
-          "basis": "LL2 确认",
-          "level": "high",
-          "state": "done",
-          "confirmed": true
         }
       ]
     }
