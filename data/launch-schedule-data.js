@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-31T06:14:36.000Z",
+  "fetchedAt": "2026-12-31T08:16:51.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -513,6 +513,11 @@ window.LAUNCH_SCHEDULE = {
                 "url": "https://www.stdaily.com/web/gdxw/2026-12/25/content_635833.html",
                 "source": "科技日报",
                 "date": "2026-12-25"
+              },
+              {
+                "title": "长二丙火箭成功发射遥感五十一号01...",
+                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4791261/content.html",
+                "source": "中国航天科技集团"
               },
               {
                 "title": "长二丙火箭成功发射遥感五十一号01-03星",
