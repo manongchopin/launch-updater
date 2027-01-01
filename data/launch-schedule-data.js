@@ -26,7 +26,7 @@
    fetchedAt 是生成时间，不是发射时间。 */
 
 window.LAUNCH_SCHEDULE = {
-  "fetchedAt": "2026-12-31T23:39:38.000Z",
+  "fetchedAt": "2027-01-01T00:13:26.000Z",
   "sources": [
     {
       "label": "中国载人航天工程办公室",
@@ -486,46 +486,6 @@ window.LAUNCH_SCHEDULE = {
           },
           "state": "done",
           "confirmed": true
-        },
-        {
-          "id": "遥感五十一号01-03星",
-          "ts": "2026-12-24T22:27:00+08:00",
-          "dateText": "12-24",
-          "timeText": "22:27",
-          "mission": "遥感五十一号01-03星",
-          "rocket": "长征二号丙",
-          "orbit": "近地轨道",
-          "site": "西昌",
-          "basis": "官方确认",
-          "level": "high",
-          "state": "done",
-          "confirmed": true,
-          "detail": {
-            "news": [
-              {
-                "title": "我国成功发射遥感五十一号01-03星",
-                "url": "https://www.cnsa.gov.cn/n6758823/n6758838/c10830475/content.html",
-                "source": "国家航天局",
-                "date": "2026-12-25"
-              },
-              {
-                "title": "长二丙火箭成功发射遥感五十一号01-03星",
-                "url": "https://www.stdaily.com/web/gdxw/2026-12/25/content_635833.html",
-                "source": "科技日报",
-                "date": "2026-12-25"
-              },
-              {
-                "title": "长二丙火箭成功发射遥感五十一号01...",
-                "url": "https://www.spacechina.com/n25/n2014789/n2014804/c4791261/content.html",
-                "source": "中国航天科技集团"
-              },
-              {
-                "title": "长二丙火箭成功发射遥感五十一号01-03星",
-                "url": "https://mp.weixin.qq.com/s/AbhIl-uzeiZFwFcgxcJr7g",
-                "source": "科技日报"
-              }
-            ]
-          }
         }
       ]
     }
